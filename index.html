@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奧捷10日深度筆記</title>
+<style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #fdfaf6;
+  color: #1a1a1a;
+  font-family: -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ── Layout ── */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(253, 250, 246, 0.92);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid #e8e4de;
+  font-size: 14px;
+}
+
+.site-nav a {
+  color: #8b4513;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.day-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.day-nav a {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #f0ebe4;
+  color: #5a3e2b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.day-nav a:hover {
+  background: #e0d5c8;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+/* ── Article header ── */
+.article-header {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #e8e4de;
+}
+
+.day-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #8b4513;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.article-header h1 {
+  margin: 12px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1a1a1a;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: #e8e4de;
+  color: #5a3e2b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ── Article body ── */
+.article-content h2 {
+  margin: 40px 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c2c2c;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0dcd6;
+}
+
+.article-content h3 {
+  margin: 32px 0 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #3a3a3a;
+}
+
+.article-content p {
+  margin: 0 0 16px;
+}
+
+.article-content a {
+  color: #8b4513;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.article-content a:hover {
+  color: #5a2d0c;
+}
+
+.article-content strong {
+  font-weight: 700;
+  color: #111;
+}
+
+.article-content em {
+  font-style: italic;
+}
+
+.article-content ul,
+.article-content ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.article-content li {
+  margin-bottom: 4px;
+}
+
+.article-content hr {
+  margin: 40px 0;
+  border: none;
+  border-top: 1px solid #e0dcd6;
+}
+
+/* ── Tables ── */
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+.article-content th,
+.article-content td {
+  padding: 8px 12px;
+  border: 1px solid #d4d0ca;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-content th {
+  background: #f0ebe4;
+  font-weight: 700;
+}
+
+.article-content tr:nth-child(even) {
+  background: #f8f5f0;
+}
+
+.article-content tr:nth-child(odd) {
+  background: #fff;
+}
+
+/* ── Code blocks ── */
+.article-content pre {
+  background: #f0ebe4;
+  border: 1px solid #e0dcd6;
+  border-radius: 6px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.article-content code {
+  background: #f0ebe4;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.article-content pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* ── Blockquotes ── */
+.article-content blockquote {
+  margin: 0 0 20px;
+  padding: 8px 16px;
+  border-left: 4px solid #c0bbb4;
+  color: #5a5a5a;
+  background: #f8f5f0;
+}
+
+.article-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Callouts ── */
+.callout {
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  border-radius: 6px;
+  border-left: 4px solid #9e9e9e;
+  background: #f5f5f5;
+}
+
+.callout-title {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.callout-content p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-note {
+  border-left-color: #4285f4;
+  background: #e8f0fe;
+}
+.callout-note .callout-title {
+  color: #4285f4;
+}
+
+.callout-quote {
+  border-left-color: #9e9e9e;
+  background: #f5f5f5;
+}
+.callout-quote .callout-title {
+  color: #757575;
+}
+
+.callout-tip {
+  border-left-color: #34a853;
+  background: #e8f5e9;
+}
+.callout-tip .callout-title {
+  color: #34a853;
+}
+
+.callout-warning {
+  border-left-color: #fbbc04;
+  background: #fef7e0;
+}
+.callout-warning .callout-title {
+  color: #d4a000;
+}
+
+.callout-info {
+  border-left-color: #009688;
+  background: #e0f2f1;
+}
+.callout-info .callout-title {
+  color: #009688;
+}
+
+.callout-danger {
+  border-left-color: #ea4335;
+  background: #fce4e4;
+}
+.callout-danger .callout-title {
+  color: #ea4335;
+}
+
+.callout-example {
+  border-left-color: #9c27b0;
+  background: #f3e5f5;
+}
+.callout-example .callout-title {
+  color: #9c27b0;
+}
+
+.callout-abstract {
+  border-left-color: #607d8b;
+  background: #eceff1;
+}
+.callout-abstract .callout-title {
+  color: #607d8b;
+}
+
+/* ── Footer / Pagination ── */
+.article-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+  border-top: 1px solid #e8e4de;
+}
+
+.day-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pagination-card {
+  flex: 1;
+  display: block;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f8f5f0;
+  border: 1px solid #e0dcd6;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s;
+}
+
+.pagination-card:hover {
+  background: #f0ebe4;
+}
+
+.pagination-card .dir {
+  font-size: 12px;
+  color: #8b4513;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pagination-card .title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: #1a1a1a;
+}
+
+.pagination-card.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ── Index page ── */
+.hero {
+  text-align: center;
+  padding: 60px 24px 40px;
+  background: linear-gradient(135deg, #fdfaf6 0%, #f0ebe4 100%);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.hero .subtitle {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: #6b6b6b;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid #e0dcd6;
+  background: #fff;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.card-body {
+  flex: 1;
+  padding: 20px;
+}
+
+.card .day-badge {
+  margin-bottom: 8px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1a1a1a;
+}
+
+.card .card-date {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-bottom: 10px;
+}
+
+.card .card-excerpt {
+  font-size: 14px;
+  color: #5a5a5a;
+  line-height: 1.6;
+}
+
+.card .card-excerpt p {
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+  main {
+    padding: 24px 16px 40px;
+  }
+  .site-nav {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+    padding: 24px 16px 40px;
+  }
+  .article-header h1 {
+    font-size: 22px;
+  }
+  .article-content h2 {
+    font-size: 19px;
+  }
+  .day-pagination {
+    flex-direction: column;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .hero {
+    padding: 40px 16px 32px;
+  }
+}
+
+/* ── Print ── */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 12pt;
+  }
+  .site-nav {
+    display: none;
+  }
+  .article-footer {
+    display: none;
+  }
+  .callout {
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+  }
+  .callout-title {
+    color: #000 !important;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .article-content pre {
+    background: #f5f5f5 !important;
+    border: 1px solid #ccc;
+  }
+  .article-content table {
+    border: 1px solid #000;
+  }
+  .article-content th {
+    background: #eee !important;
+  }
+  .article-content tr:nth-child(even) {
+    background: #f9f9f9 !important;
+  }
+  .article-content tr:nth-child(odd) {
+    background: #fff !important;
+  }
+  .card {
+    break-inside: avoid;
+  }
+}
+
+.article-view { display: none; }
+.article-view.active { display: block; }
+#home-view { display: block; }
+#home-view.hidden { display: none; }
+.site-nav .back-home { cursor: pointer; color: #4285f4; text-decoration: none; font-weight: 500; }
+.site-nav .back-home:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div id="home-view">
+  <nav class="site-nav"><span class="site-title">奧捷10日深度筆記</span></nav>
+  <main>
+    <section class="hero"><h1>奧捷10日深度筆記</h1>
+  <p class="subtitle">從波希米亞到哈布斯堡，一趟穿越兩千年的旅程</p></section>
+    <div class="card-grid"><a href="#" onclick="showDay(0);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 0</div>
+    <h2>Day0 — 波希米亞與哈布斯堡——一趟旅程穿越的兩千年</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>十天的行程，從溫泉小鎮卡羅維瓦利到多瑙河畔的維也納，走過的每一座城市都是「歐洲心臟」跳動了兩千年的證明——凱爾特人的銀幣、查理四世的哥德式天際線、哈布斯堡的宮廷樂章、共產時代的灰牆與天鵝絨革命後的咖啡館，全都壓縮在同一片波希米亞盆地的地層裡。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(1);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 1</div>
+    <h2>Day1 — 飛越歐亞：中歐地理入門</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>當你從臺北起飛，經過十四小時向西北的弧線，降落在布拉格——你跨越的不只是九千公里的距離，而是從太平洋板塊、歐亞草原到波希米亞盆地，整整五個地理世界的跳躍。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(2);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 2</div>
+    <h2>Day2 — 溫泉水療與貴族莊園：卡羅維瓦利 + 赫盧博卡城堡</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>一座因溫泉而生的城市，從查理四世的一次狩獵傳說開始，發展成歐洲貴族最時髦的「排毒社交場」。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(3);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 3</div>
+    <h2>Day3 — 中世紀古鎮與鹽城：庫倫洛夫 + 薩爾茲堡</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>一個是被伏爾塔瓦河 S 彎圈住的中世紀標本，一個是靠「白金」鹽礦養出來的神權巴洛克之城——庫倫洛夫與薩爾茲堡，分別代表中歐城市規劃的兩種極致：順應地形的有機生長，與統治者意志的強勢改造。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(4);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 4</div>
+    <h2>Day4-冰河湖與鹽礦文明：國王湖與哈爾施塔特</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>一個冰河雕刻的峽谷湖，搭配世界最古老的工業文明——國王湖（Königssee）與哈爾施塔特（Hallstatt）分別代表了阿爾卑斯北麓自然力量的鬼斧神工，以及人類從新石器時代就開始運用地下資源的七千年智慧。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(5);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 5</div>
+    <h2>Day5 — 哈布斯堡帝都——維也納</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>維也納不是一座城市，它是一部濃縮的歐洲史——從中世紀邊境堡壘到五百萬人帝國的首都，再到六百萬人共和國的「過大腦袋」，每一層牆皮都寫著一個時代的權力劇本。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(6);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 6</div>
+    <h2>Day6 — 邊境消費與貿易路線：潘朵夫 Outlet → 布拉格</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>從鐵幕邊境到購物天堂，這條 330 公里的公路濃縮了中歐兩千年的貿易史與三十年的消費革命。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(7);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 7</div>
+    <h2>Day7 — 波希米亞王權——布拉格城堡與舊城</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>布拉格城堡不是一座城堡，而是一座石頭構成的權力劇場——七個世紀以來，每位統治者都在同一片山脊上增刪改建，把自己的政治宣言刻進立面、塔樓與彩繪玻璃裡。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(8);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 8</div>
+    <h2>Day8 — 捷克靈魂——從民族復興到天鵝絨革命</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>一個曾經「不存在」的語言，如何在兩百年內重新成為一個民族的靈魂；一個被帝國支配了三百年的小國，如何在不流一滴血的情況下兩次推翻政權——這是捷克靈魂的故事。</p></div>
+  </div>
+</a>
+
+<a href="#" onclick="showDay(9);return false" class="card">
+  <div class="card-body">
+    <div class="day-badge">Day 9</div>
+    <h2>Day9 — 歸程：穿越歷史的飛行</h2>
+    <div class="card-date">2026-06-10</div>
+    <div class="card-excerpt"><p>十二小時的飛行不是離開，是倒帶——當飛機朝陽飛去，你才發現十天穿越的不只是地理，而是兩千年。</p></div>
+  </div>
+</a></div>
+  </main>
+  <footer class="article-footer"><p>2026/6/11–6/20 奧捷10日旅行團 · 深度歷史文化背景筆記</p></footer>
+</div>
+
+<!-- ARTICLE VIEWS -->
+<div id="day0-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <span class="prev-link disabled">無</span>
+      <a href="#" class="next-link" onclick="showDay(1);return false">Day1 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 0</div>
+    <h1>Day0 — 波希米亞與哈布斯堡——一趟旅程穿越的兩千年</h1>
+    <div class="tag-list"><span class="tag">奧捷</span><span class="tag">中歐歷史</span><span class="tag">波希米亞</span><span class="tag">哈布斯堡</span><span class="tag">捷克</span><span class="tag">奧地利</span></div>
+  </header>
+  
+<blockquote>
+<p>十天的行程，從溫泉小鎮卡羅維瓦利到多瑙河畔的維也納，走過的每一座城市都是「歐洲心臟」跳動了兩千年的證明——凱爾特人的銀幣、查理四世的哥德式天際線、哈布斯堡的宮廷樂章、共產時代的灰牆與天鵝絨革命後的咖啡館，全都壓縮在同一片波希米亞盆地的地層裡。</p>
+</blockquote>
+<hr>
+<h2 id="時間線兩千年的關鍵轉折">時間線：兩千年的關鍵轉折</h2>
+<table>
+<thead>
+<tr>
+<th>年代</th>
+<th>事件</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>前 5–前 1 世紀</strong></td>
+<td>凱爾特 Boii 人佔據盆地</td>
+<td>地名「Boiohaemum」（波希米亞）由此而來</td>
+</tr>
+<tr>
+<td><strong>約 100 CE</strong></td>
+<td>日耳曼 Marcomanni 取代凱爾特人</td>
+<td>日耳曼部落王國，與羅馬帝國對峙</td>
+</tr>
+<tr>
+<td><strong>6 世紀</strong></td>
+<td>西斯拉夫人遷入</td>
+<td>捷克民族的史前祖源</td>
+</tr>
+<tr>
+<td><strong>623–658</strong></td>
+<td>薩莫(Samo)部落聯盟</td>
+<td>第一個斯拉夫政治實體，擊敗法蘭克人</td>
+</tr>
+<tr>
+<td><strong>830–907</strong></td>
+<td>大摩拉維亞帝國</td>
+<td>863 年 Cyril 與 Methodius 引入斯拉夫字母與基督教</td>
+</tr>
+<tr>
+<td><strong>約 935</strong></td>
+<td>聖瓦茨拉夫(Good King Wenceslas)被殺</td>
+<td>波希米亞主保聖人</td>
+</tr>
+<tr>
+<td><strong>1212</strong></td>
+<td>金璽詔書(Sicilská zlatá bula)</td>
+<td>波希米亞升格為王國，世襲王權確立</td>
+</tr>
+<tr>
+<td><strong>1300</strong></td>
+<td>瓦茨拉夫二世發布《礦業法典》</td>
+<td>庫特納霍拉銀礦全面制度化，鑄造布拉格格羅申</td>
+</tr>
+<tr>
+<td><strong>1346–1378</strong></td>
+<td><strong>查理四世黃金時代</strong></td>
+<td>布拉格成為神聖羅馬帝國首都；1348 年創辦中歐第一所大學</td>
+</tr>
+<tr>
+<td><strong>1415</strong></td>
+<td>揚．胡斯(Jan Hus)被火刑</td>
+<td>引爆波希米亞宗教改革與胡斯戰爭(1419–1434)</td>
+</tr>
+<tr>
+<td><strong>1526</strong></td>
+<td><strong>哈布斯堡入主波希米亞</strong></td>
+<td>斐迪南一世在 Mohács 戰役後繼位，開始近四百年統治</td>
+</tr>
+<tr>
+<td><strong>1618</strong></td>
+<td><strong>第二次布拉格拋窗事件</strong></td>
+<td>新教徒將總督拋出窗外，點燃三十年戰爭</td>
+</tr>
+<tr>
+<td><strong>1620</strong></td>
+<td><strong>白山戰役</strong>（Bílá hora）</td>
+<td>波希米亞貴族勢力被粉碎，捷克「黑暗時代」開始</td>
+</tr>
+<tr>
+<td><strong>1740–1748</strong></td>
+<td>奧地利王位繼承戰爭</td>
+<td>瑪麗亞．特蕾莎強制中央集權，波希米亞正式淪為行省</td>
+</tr>
+<tr>
+<td><strong>1806</strong></td>
+<td>神聖羅馬帝國解體</td>
+<td>波希米亞併入奧地利帝國</td>
+</tr>
+<tr>
+<td><strong>1867</strong></td>
+<td><strong>奧匈妥協（Ausgleich）</strong></td>
+<td>帝國二元化，波希米亞屬奧地利半（Cisleithania）</td>
+</tr>
+<tr>
+<td><strong>1918.10.28</strong></td>
+<td><strong>捷克斯洛伐克獨立</strong></td>
+<td>一戰後哈布斯堡解體，馬薩里克(T. G. Masaryk)創建共和國</td>
+</tr>
+<tr>
+<td><strong>1938.9.30</strong></td>
+<td><strong>慕尼黑協定</strong></td>
+<td>英法義德瓜分蘇臺德區，捷克被出賣</td>
+</tr>
+<tr>
+<td><strong>1939.3.15</strong></td>
+<td>納粹佔領波希米亞與摩拉維亞</td>
+<td>設「波希米亞與摩拉維亞保護國」</td>
+</tr>
+<tr>
+<td><strong>1945</strong></td>
+<td>二戰結束，驅逐蘇臺德德裔</td>
+<td>貝奈斯(Beneš)法令強制轉移約 300 萬德裔</td>
+</tr>
+<tr>
+<td><strong>1948.2</strong></td>
+<td>共產黨政變</td>
+<td>捷克斯洛伐克進入 41 年一黨專政</td>
+</tr>
+<tr>
+<td><strong>1968.8.21</strong></td>
+<td><strong>布拉格之春遭華約入侵</strong></td>
+<td>50 萬華約軍隊鎮壓杜布切克的「有人臉的社會主義」</td>
+</tr>
+<tr>
+<td><strong>1989.11.17</strong></td>
+<td><strong>天鵝絨革命</strong></td>
+<td>哈維爾(Václav Havel)領導和平倒共，41 天完成政權轉移</td>
+</tr>
+<tr>
+<td><strong>1993.1.1</strong></td>
+<td>天鵝絨離婚</td>
+<td>捷克與斯洛伐克和平分家</td>
+</tr>
+<tr>
+<td><strong>2004</strong></td>
+<td>加入歐盟</td>
+<td>布拉格成為歐盟最受歡迎旅遊城市之一</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="空間-城市規劃盆地中的歐洲心臟">空間 × 城市規劃：盆地中的歐洲心臟</h2>
+<p>波希米亞的地理是一隻天然堡壘。四面環山——西南的波希米亞森林（Šumava）、西北的厄爾士山脈（Krušné hory）、東北的蘇臺德山脈（Sudety/Krkonoše）——形成完整的封閉圈，僅透過河流峽谷與外界相通。這塊面積約 52,065 平方公里的盆地，在中世紀地圖上常被比喻為「歐洲的心臟」。</p>
+<div class="callout callout-note">
+<div class="callout-title">水系決定命運</div>
+<div class="callout-content"><p>伏爾塔瓦河（Vltava/Moldau）由南向北貫穿波希米亞，在布拉格以北匯入易北河（Labe），最終流向北海；摩拉瓦河向南匯入多瑙河，流向黑海。兩大流域的分水嶺畫出了波希米亞與摩拉維亞的歷史邊界——在鐵路出現之前，河流就是政權延伸的血管。</p>
+</div>
+</div>
+<p>這片盆地的封閉性塑造了波希米亞作為政治實體的持久性。相較於匈牙利平原的無險可守與波蘭平原的無遮無掩，波希米亞的群山使其能夠在數百年內維持穩定的疆界——從 10 世紀普熱米斯爾王朝鞏固邊界，到 1938 年慕尼黑協定將山區防線割讓給德國，<strong>地理的恩賜與詛咒同時體現在同一條山脈上</strong>。</p>
+<p>查理四世在 1348 年對布拉格的城市規劃是最經典的空間敘事。他擴建了面積達今日老城三倍的新城區（Nové Město），以十字軸線貫穿——查理廣場（Karlovo náměstí）為核心，伏爾塔瓦河上的查理橋（Karlův most）連接城堡區與老城區。這套規劃的野心不只是美學，而是將布拉格從波希米亞的首都提升為整個帝國的心臟。</p>
+<hr>
+<h2 id="人-權力誰在這裡做了什麼">人 × 權力：誰在這裡做了什麼？</h2>
+<h3 id="普熱米斯爾王朝約-9-世紀1306">普熱米斯爾王朝（約 9 世紀–1306）</h3>
+<p>傳說中始祖普熱米斯爾（Přemysl）本是犁田的農民，被公主莉布謝（Libuše）選為丈夫，就此建立王朝。這個神話說明了波希米亞王權的「契約性格」——國王並非純粹征服者，而是與貴族共同治理。歷史上確實的創立者是波列斯拉夫一世（Boleslav I, 935–972），他在 973 年爭取到布拉格教區的設立，脫離了德國教會管轄。</p>
+<h3 id="盧森堡王朝與查理四世13461378">盧森堡王朝與查理四世（1346–1378）</h3>
+<p>查理四世（Karel IV.）是波希米亞史上最偉大的統治者。他出生於布拉格，在巴黎受教育，當選羅馬人的國王後，決定把布拉格變成整個帝國的真正首都。他在位 32 年間：</p>
+<ul>
+<li>創立布拉格新城區（1348），將城市面積擴為四倍</li>
+<li>建立中歐第一所大學——查理大學（Universitas Carolina, 1348）</li>
+<li>修建聖維特大教堂（始建於 1344）</li>
+<li>發布黃金詔書（Golden Bull, 1356），規範皇帝選舉制度，持續有效至 1806</li>
+</ul>
+<p>查理大學開學時設四學院（文、法、醫、神），按「民族」分為波希米亞、巴伐利亞、薩克森、波蘭四國。在其後的胡斯運動中，這所大學成為改革思想的核心陣地。</p>
+<h3 id="哈布斯堡讓別人打仗你快樂的奧地利結婚吧">哈布斯堡：「讓別人打仗，你，快樂的奧地利，結婚吧」</h3>
+<p>這句來自馬加什．科爾溫（Matthias Corvinus）——或更早可能源自奧維德《女英雄書信集》（Heroides 13,82）——的拉丁箴言 <code>Bella gerant alii, tu felix Austria nube</code>，精準概括了哈布斯堡的擴張策略。</p>
+<p>1526 年路易二世在 Mohács 被鄂圖曼擊斃後，其姐夫斐迪南一世（Ferdinand I）憑藉婚姻關係繼承波希米亞與匈牙利王位。此後哈布斯堡在波希米亞統治近四百年（1526–1918）。</p>
+<p>白山戰役（1620）是權力轉折點。斐迪南二世沒收了超過一半的波希米亞貴族土地，轉贈給天主教效忠者（多為來自西班牙、義大利、德國的軍官與教士）。捷克貴族階級在三十年戰爭中被連根拔起——戰前波希米亞約三分之二人口為新教徒，戰後在天主教強制改宗與德語化政策下，本土精英幾乎消失。「黑暗時代」（doba temna）這個詞在捷克史觀中指的就是這段時期。</p>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>布拉格城堡區的建築風格——哥德式的聖維特，加上哈布斯堡時期增建的文藝復興與巴洛克翼樓——本身就是一部建築版的政治史：屋頂線條的每一次變動，都對應著一次權力更迭。</p>
+</div>
+</div>
+<hr>
+<h2 id="錢-經濟波希米亞的財富軸線">錢 × 經濟：波希米亞的財富軸線</h2>
+<h3 id="銀礦中世紀的比特幣">銀礦：中世紀的比特幣</h3>
+<p>波希米亞在中世紀的財富來自地底。1260 年代在庫特納霍拉（Kutná Hora）發現的銀礦，到 14 世紀初已供應全歐洲約三分之一到四成的銀產量。年產量在頂峰時期達到 20 噸。瓦茨拉夫二世於 1300 年頒布的《礦業法典》（Ius regale montanorum）是歐洲最早的完整礦業法之一，規範了所有行政、技術、分成機制。</p>
+<p>皇家鑄幣廠設在義大利宮（Vlašský dvůr），鑄造布拉格格羅申（Prague groschen）。15 名工匠每天敲打 12 小時，每日產量約 2000 枚。庫特納霍拉一躍成為僅次布拉格的波希米亞第二大城，人口約六萬。聖芭芭拉教堂（Chrám svaté Barbory）——礦工的主保聖人——其建造本身就是礦工行會對貴族權力的宣示：這座教堂蓋在西多會修道院的土地上，是市民而非教會出資的。</p>
+<div class="callout callout-note">
+<div class="callout-title">「哇，原來是這樣」之一</div>
+<div class="callout-content"><p>庫特納霍拉鑄幣廠的囚犯勞工負責遞送幣胚——如果鑄幣匠敲歪了，鐵鎚就落在他們的手指上。這就是捷克諺語「被打手指」（dostat přes prsty）的由來，意為「被教訓」。</p>
+</div>
+</div>
+<h3 id="工業革命帝國工廠">工業革命：帝國工廠</h3>
+<p>19 世紀的波希米亞與摩拉維亞，是哈布斯堡帝國無可爭議的工業引擎。1830 年代起，紡織業率先機械化——布爾諾（Brno）被稱為「摩拉維亞的曼徹斯特」。到 1900 年，波希米亞生產了奧匈帝國近半的工業產出：糖（甜菜糖佔全球市場重要份額）、玻璃（波希米亞水晶全球知名）、啤酒、瓷器和重型機械。斯科達（Škoda）在比爾森的工廠成為歐洲最大的重工業企業之一。</p>
+<p>帝國的鐵路網以布拉格為樞紐，通過易北河連接北海，使波希米亞的工業品可以低成本直達漢堡港。到 1900 年，波希米亞的鐵路里程約 3500 英里，佔奧地利全省鐵路的 30%。</p>
+<hr>
+<h2 id="文化中歐的知識與藝術心臟">文化：中歐的知識與藝術心臟</h2>
+<h3 id="查理大學1348與胡斯傳統">查理大學（1348）與胡斯傳統</h3>
+<p>查理四世在 1348 年創辦的查理大學，是阿爾卑斯山以北、巴黎以東第一所大學。它的成立不僅是教育事件，更是地緣政治宣言：波希米亞不再需要送學生去巴黎或博洛尼亞，它自己就是文明中心。</p>
+<p>大學很快成為宗教改革的前沿。1402–1403 年間，揚．胡斯擔任大學校長，將約翰．威克里夫（John Wycliffe）的批判思想引入波希米亞。胡斯被燒死後，大學成為胡斯派的意識形態總部，開創了最早的宗教改革先聲——比路德早了整整一個世紀。</p>
+<p>胡斯戰爭（1419–1434）中，胡斯派將領揚．齊茲卡（Jan Žižka）發明了車堡戰術（wagon fort），用農用馬車組成移動防禦工事，屢次擊潰十字軍。這是軍事史上農民首次使用戰術機動性打敗職業騎士的經典案例。</p>
+<h3 id="巴洛克布拉格哈布斯堡的文化武器">巴洛克布拉格：哈布斯堡的文化武器</h3>
+<p>三十年戰爭後，哈布斯堡大力推動以巴洛克藝術作為再天主教化的工具。耶穌會在布拉格建造了聖尼古拉斯教堂（Kostel sv. Mikuláše, Malá Strana），其圓頂高達 49 公尺，內部壁畫的透視法錯覺（trompe-l’oeil）是最壯觀的巴洛克藝術傑作之一。同樣的還有克里姆林（Český Krumlov）與赫盧博卡（Hluboká）城堡的巴洛克風格，這些在行程中都會見到。</p>
+<h3 id="捷克民族復興19-世紀">捷克民族復興（19 世紀）</h3>
+<p>19 世紀初，在德語化浪潮中，捷克知識分子開始自覺地重建民族語言。約瑟夫．多布羅夫斯基（Josef Dobrovský）1809 年出版捷克文法書，約瑟夫．容曼（Josef Jungmann）1834 年出版五卷捷德字典。貝多伊齊．史麥塔納（Bedřich Smetana）的《我的祖國》（Má vlast）——特別是第二樂章〈伏爾塔瓦河〉——是這波民族復興最動人的聲音。國家劇院（Národní divadlo）1883 年開幕，建築資金全由民間募資，象徵捷克民族在哈布斯堡框架內的文化自立。</p>
+<hr>
+<h2 id="生態-地理自然環境的塑造力">生態 × 地理：自然環境的塑造力</h2>
+<p>波希米亞的地質構成稱為「波希米亞地塊」（Bohemian Massif），是歐洲最古老的岩層之一。這片古生代花崗岩與片麻岩構成的基底，經過數百萬年的侵蝕，形成了今日的丘陵與盆地景觀。</p>
+<p>這套地質結構決定了兩件大事：</p>
+<ol>
+<li>
+<p><strong>礦產</strong>：花崗岩與變質岩中的礦脈讓波希米亞成為中世紀歐洲最重要的銀、錫、鉛產地。卡羅維瓦利（Karlovy Vary）的溫泉同樣來自深層地質活動——熱水沿著斷層上升，溶解了礦物質，形成溫度高達 73°C 的治療泉。</p>
+</li>
+<li>
+<p><strong>森林</strong>：波希米亞森林（Šumava）覆蓋西南邊境，是中歐最大的連續森林保護區之一。這些森林在中世紀提供了建造城堡所需的木材，也養活了玻璃工業——玻璃熔爐需要大量木柴，所以波希米亞水晶玻璃廠全都分布在森林沿線。</p>
+</li>
+</ol>
+<div class="callout callout-note">
+<div class="callout-title">「哇，原來是這樣」之二</div>
+<div class="callout-content"><p>捷克是世界上面積最小的啤酒大國之一，但有全球最高的人均啤酒消費量（2019 年約 143 公升/人）。波希米亞的啤酒花種植區——特別是薩茲（Žatec）地區——自中世紀起就供應全歐洲最高品質的啤酒花。捷克皮爾森（Pilsner）風格的啤酒誕生於比爾森市，直接源自當地軟水的水質。</p>
+</div>
+</div>
+<hr>
+<h2 id="制度演變從封建到歐洲聯盟">制度演變：從封建到歐洲聯盟</h2>
+<p>這趟行程跨越的土地經歷過五次體制轉換：</p>
+<ol>
+<li><strong>封建王國</strong>（10 世紀–1526）：普熱米斯爾與盧森堡王朝的神聖羅馬帝國選侯國</li>
+<li><strong>絕對君主制下的省分</strong>（1620–1848）：白山戰役後，波希米亞的階級議會權力被徹底剝奪</li>
+<li><strong>立憲帝國</strong>（1867–1918）：奧匈二元帝國框架下，捷克人在經濟上主導但政治上附屬</li>
+<li><strong>民族國家與極權實驗</strong>（1918–1989）：從民主共和國→納粹佔領→共產專政</li>
+<li><strong>民主與歐盟整合</strong>（1989–至今）</li>
+</ol>
+<p>這種制度斷裂的密度，世界上很少有地區能與之相比。在同一個廣場上——布拉格的老城廣場（Staroměstské náměstí）——發生過胡斯派遊行、1648 年三十年戰爭最後一戰的炮擊、1918 年獨立宣告、1948 年共產黨奪權、1969 年揚．帕拉赫（Jan Palach）自焚抗議蘇聯佔領、以及 1989 年天鵝絨革命的鑰匙搖晃聲。</p>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>在維也納的霍夫堡皇宮（Hofburg）和布拉格城堡之間，存在著一根看不見的權力軸線：1526 年後，哈布斯堡開始把波希米亞視為帝國的錢袋，把維也納變成決策中心。你在維也納看到的帝國氣派（Ringstraße、Schönbrunn），有很大一部分資金是波希米亞的工業與稅收支撐的。</p>
+</div>
+</div>
+<hr>
+<h2 id="今日看點對照行程中的歷史標點">今日看點對照：行程中的歷史標點</h2>
+<table>
+<thead>
+<tr>
+<th>行程景點</th>
+<th>時代</th>
+<th>關鍵故事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>卡羅維瓦利</strong>（Karlovy Vary）</td>
+<td>14 世紀起</td>
+<td>查理四世據傳說發現溫泉，19 世紀成為歐洲貴族療養聖地</td>
+</tr>
+<tr>
+<td><strong>赫盧博卡城堡</strong>（Hluboká）</td>
+<td>13 世紀原建，19 世紀改建</td>
+<td>原為波希米亞王室的皇家城堡，後被施瓦岑貝格(Schwarzenberg)家族改造成童話般的溫莎哥德風格</td>
+</tr>
+<tr>
+<td><strong>庫倫洛夫</strong>（Český Krumlov）</td>
+<td>13 世紀–17 世紀</td>
+<td>維特科夫(Vítkovci)→羅森堡(Rožmberk)→艾根伯格(Eggenberc)家族的權力競技場，城市輪廓保存了完整的中世紀骨架</td>
+</tr>
+<tr>
+<td><strong>薩爾斯堡</strong>（Salzburg）</td>
+<td>8 世紀–1803</td>
+<td>親王主教區（獨立於哈布斯堡之外的天主教城邦），莫扎特的故鄉</td>
+</tr>
+<tr>
+<td><strong>哈修塔特</strong>（Hallstatt）</td>
+<td>鐵器時代（前 800 年）</td>
+<td>最古老的鹽礦，哈修塔特文化(Hallstatt culture)是早期凱爾特文明的代表</td>
+</tr>
+<tr>
+<td><strong>維也納</strong>（Wien）</td>
+<td>哈布斯堡核心</td>
+<td>帝國都城的紀念建築群——Schönbrunn、Hofburg、Ringstraße——是哈布斯堡權力的終極展示</td>
+</tr>
+<tr>
+<td><strong>布拉格</strong>（Praha）</td>
+<td>全域</td>
+<td>所有時代的疊加：羅馬式(聖喬治大殿)、哥德式(聖維特)、巴洛克(聖尼古拉斯)、新藝術(市民會館)、共產時代(Letná 巨型雕像基座)</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-note">
+<div class="callout-title">「哇，原來是這樣」之三</div>
+<div class="callout-content"><p>薩爾斯堡雖然今日屬於奧地利，但直到 1803 年它在法律上都不是哈布斯堡領土——它是神聖羅馬帝國的親王主教領地（Fürsterzbistum）。這意味著你在行程中從捷克進入奧地利時，實際上是在穿越一種中世紀的國界邏輯：波希米亞王國的邊界 vs. 主教區的邊界 vs. 今日國界——三層界線並不完全重合。</p>
+</div>
+</div>
+<hr>
+<h2 id="延伸閱讀">延伸閱讀</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bohemia">Bohemia - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Kingdom_of_Bohemia">Kingdom of Bohemia - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Habsburg_monarchy">Habsburg monarchy - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Velvet_Revolution">Velvet Revolution - Wikipedia</a></li>
+<li><a href="https://www.habsburger.net/en/stories/tu-felix-austria-nube">The Habsburger.net - “Tu felix Austria nube”</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Charles_IV,_Holy_Roman_Emperor">Charles IV, Holy Roman Emperor - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/History_of_the_Czech_lands">History of the Czech lands - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Prague_Spring">Prague Spring - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Munich_Agreement">Munich Agreement - Wikipedia</a></li>
+<li><a href="https://www.erih.net/how-it-started/industrial-history-of-european-countries/czech-republic">Industrial history of Czech Republic - ERIH</a></li>
+</ul>
+<hr>
+<p><a href="#" onclick="showDay(1);return false">Day1-卡羅維瓦利溫泉小鎮</a></p>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <span class="pagination-link disabled">無</span>
+      <a href="#" class="pagination-link" onclick="showDay(1);return false">Day1 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day1-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(0);return false">← Day0</a>
+      <a href="#" class="next-link" onclick="showDay(2);return false">Day2 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 1</div>
+    <h1>Day1 — 飛越歐亞：中歐地理入門</h1>
+    <div class="tag-list"><span class="tag">地理</span><span class="tag">波希米亞</span><span class="tag">布拉格</span><span class="tag">中歐</span><span class="tag">飛行日</span></div>
+  </header>
+  
+<blockquote>
+<p>當你從臺北起飛，經過十四小時向西北的弧線，降落在布拉格——你跨越的不只是九千公里的距離，而是從太平洋板塊、歐亞草原到波希米亞盆地，整整五個地理世界的跳躍。</p>
+</blockquote>
+<hr>
+<h2 id="時間線">時間線</h2>
+<table>
+<thead>
+<tr>
+<th>年代</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>約 3.5 億年前</td>
+<td>華力西造山運動形成波希米亞地塊，環繞盆地的古老山脈隆起</td>
+</tr>
+<tr>
+<td>史前時期</td>
+<td>琥珀之路（北歐→地中海）與東西商路在伏爾塔瓦河渡口交會</td>
+</tr>
+<tr>
+<td>965 年</td>
+<td>阿拉伯商人 Ibrahim ibn Ya’qub 記載布拉格為「最大的商業中心」</td>
+</tr>
+<tr>
+<td>13 世紀</td>
+<td>庫特納霍拉銀礦大開發，波希米亞供應全歐三分之一的銀產量</td>
+</tr>
+<tr>
+<td>1842 年</td>
+<td>易北河全線通航，布拉格可經水路直達漢堡港</td>
+</tr>
+<tr>
+<td>1919 年</td>
+<td>《凡爾賽條約》將漢堡港中的 Moldauhafen 租予捷克斯洛伐克 99 年（至 2028 年）</td>
+</tr>
+<tr>
+<td>2023 年</td>
+<td>中華航空開通臺北—布拉格直飛，13 小時 50 分直達</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="空間-城市規劃波希米亞盆地的天然堡壘">空間 × 城市規劃：波希米亞盆地的天然堡壘</h2>
+<h3 id="四面環山的地形結構">四面環山的地形結構</h3>
+<p>波希米亞本質上是一個<strong>菱形盆地</strong>（Bohemian Basin / Česká kotlina），面積約 158,000 平方公里，被四道古老山脈環抱：</p>
+<pre><code>                ╱╲
+     [克爾科諾謝山]   ← 東北面，最高 Sněžka 1,602m
+   ╱                    ╲
+  ╱                      ╲
+ [厄爾士山]              [波希米亞-摩拉維亞高地]
+  西北面，Krušné hory      東南面，Českomoravská vysočina
+  ╲                      ╱
+   ╲                    ╱
+     [舒馬瓦山]   ← 西南面，最高 Plechý 1,378m
+                ╲╱
+           ═══════════
+           易北河缺口（唯一低地出口）
+</code></pre>
+<ul>
+<li><strong>西北 — 厄爾士山脈</strong>（Krušné hory / Erzgebirge）：德捷天然界線，中世紀歐洲最重要的銀、錫礦區，礦業城鎮密集，平均海拔約 800m</li>
+<li><strong>東北 — 克爾科諾謝山</strong>（Krkonoše / Riesengebirge）：波蘭邊境的最高屏障，Sněžka（1,602m）是捷克最高點；也是易北河的發源地</li>
+<li><strong>西南 — 舒馬瓦山</strong>（Šumava / Böhmerwald）：綿延 200 公里的原始森林帶，捷克最大的水源涵養區，擁有冰河湖與泥炭沼澤</li>
+<li><strong>東南 — 波希米亞-摩拉維亞高地</strong>（Českomoravská vysočina）：地勢較緩的古老結晶岩高原，形成波希米亞與摩拉維亞的歷史分界</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">天然的「甕城」效應</div>
+<div class="callout-content"><p>波希米亞盆地只有一個低海拔缺口——易北河在 Děčín 切穿厄爾士山脈流向德國的方向。這使得中世紀的波希米亞極難被入侵：外敵必須翻越山脈，而守軍只需扼守少數隘口。1472–1611 年間沒有任何外國軍隊進入波希米亞，在動盪的中世紀歐洲幾乎是絕無僅有。</p>
+</div>
+</div>
+<h3 id="為什麼布拉格在中世紀是歐洲的核心">為什麼布拉格在中世紀是歐洲的核心？</h3>
+<p>布拉格的位置有兩個關鍵優勢：</p>
+<ol>
+<li>
+<p><strong>河流交匯的地理節點</strong>：伏爾塔瓦河（Vltava / Moldau）在布拉格形成一個淺灘，是中世紀唯一可安全徒步渡河的點。上下游各 145 公里內沒有第二個渡口——所有從西（紐倫堡）往東（克拉科夫—基輔）的商旅都必須在此過河。</p>
+</li>
+<li>
+<p><strong>兩條跨歐商路的十字路口</strong>：南北向的琥珀之路（波羅的海→亞得里亞海）與東西向的法蘭克—拜占庭商路，在今日的舊城廣場附近交會。965 年阿拉伯旅行家 Ibrahim ibn Ya’qub 記載，這裡有來自俄羅斯、突厥、猶太和阿拉伯的商人同時交易。</p>
+</li>
+</ol>
+<hr>
+<h2 id="人-權力誰在這裡做了什麼">人 × 權力：誰在這裡做了什麼？</h2>
+<ul>
+<li><strong>普熱米斯爾王朝</strong>（Přemyslid dynasty, ~800–1306）：建立以布拉格為核心的波希米亞公國，利用貿易關稅和銀礦收益打造統一的封建體系。不同於周邊的神聖羅馬帝國諸侯國，波希米亞始終維持高度中央集權，從未分裂為小領地。</li>
+<li><strong>查理四世</strong>（Charles IV, 1346–1378）：神聖羅馬帝國皇帝，將布拉格打造成真正的帝國首都。1348 年創立中歐第一所大學——查理大學，並修建石橋（查理大橋前身）、擴建城堡。在他治下，布拉格人口達約 4 萬，是維也納的兩倍、紐倫堡的三倍。</li>
+<li><strong>魯道夫二世</strong>（Rudolf II, 1576–1612）：將帝都遷回布拉格，使其成為歐洲鍊金術、天文學和藝術的中心。第谷·布拉赫（Tycho Brahe）與克卜勒（Johannes Kepler）在此執行了改變天文史的觀測。</li>
+</ul>
+<hr>
+<h2 id="錢-經濟波希米亞靠什麼活">錢 × 經濟：波希米亞靠什麼活？</h2>
+<h3 id="銀礦中世紀歐洲的中央銀行">銀礦——中世紀歐洲的中央銀行</h3>
+<p>13 世紀末在<a href="#" onclick="showDay(4);return false">庫特納霍拉</a>（Kutná Hora）發現的銀礦，改變了波希米亞的命運：</p>
+<ul>
+<li>產量高峰（約 1300–1350）：年產銀 10–20 噸，供應全歐<strong>三分之一</strong>的銀</li>
+<li>瓦茨拉夫二世（Wenceslas II）在 1300 年頒布《皇家礦業法典》（Ius Regale Montanorum），並在庫特納霍拉設立中央鑄幣廠，發行<strong>布拉格格羅申</strong>（Prague groschen）——中歐的國際硬通貨</li>
+<li>礦業城鎮庫特納霍拉人口一度達 6 萬，是波希米亞僅次於布拉格的第二大城</li>
+<li>銀礦枯竭（約 16 世紀中）導致經濟蕭條——Peter Spufford 指出，當 1440 年代中歐銀礦枯竭時，全歐洲經濟在 1460 年代陷入停滯，這就是著名的「貴金屬飢荒」</li>
+</ul>
+<h3 id="內陸國的生存策略">內陸國的生存策略</h3>
+<p>捷克是內陸國（landlocked），海岸線 = 0 km。這決定了三件事：</p>
+<ol>
+<li><strong>沒有海軍、沒有殖民地</strong>：波希米亞從未參與大航海時代，沒有海外領土，這讓它在近代早期的歐洲權力競賽中處於結構性劣勢。</li>
+<li><strong>河流就是生命線</strong>：伏爾塔瓦河→易北河→漢堡港是捷克通往世界的唯一水路。19 世紀末，經易北河出口的貨物量甚至超過奧匈帝國最大海港的里雅斯特（Trieste）。</li>
+<li><strong>漢堡的「捷克斯洛伐克碼頭」</strong>：1919 年《凡爾賽條約》第 363 條將漢堡港中一塊 30,000 平方公尺的區域（Moldauhafen）租予捷克斯洛伐克 99 年——直到<strong>2028 年</strong>才歸還德國。這是典型的「租界式」出海口補償。</li>
+</ol>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>在布拉格搭船遊伏爾塔瓦河時，那些運河閘門和貨船就是這條古老水路貿易系統的現代版本。從查理大橋下經過的觀光船，走的正是當年載著銀、木材、啤酒前往漢堡的路線。</p>
+</div>
+</div>
+<hr>
+<h2 id="文化地理塑造的文化特質">文化（地理塑造的文化特質）</h2>
+<ul>
+<li><strong>封閉盆地催生的語言純粹性</strong>：四面環山的地理屏障使捷克語在斯拉夫語系中保留了許多上古特徵，也讓波希米亞在德語區的包圍下維持了語言獨立性。</li>
+<li><strong>「不在海邊」的世界觀</strong>：捷克文學中幾乎沒有海洋意象。取而代之的是河流（伏爾塔瓦河）、池塘（南波希米亞的千塘之鄉）、和森林——這是典型的內陸國文化景觀。</li>
+<li><strong>啤酒經濟</strong>：沒有葡萄酒的海運貿易？那就釀啤酒。捷克是全球人均啤酒消費量最高的國家（約 140 公升/人/年），這部分是因為內陸氣候適合種植啤酒花（Žatec 產區），也因為沒有海岸線意味著沒有便宜的進口葡萄酒競爭。</li>
+</ul>
+<hr>
+<h2 id="生態-地理自然環境的塑造力">生態 × 地理：自然環境的塑造力</h2>
+<ul>
+<li><strong>氣候</strong>：溫帶大陸性/海洋性過渡型。夏季溫和（約 20°C），冬季偏濕冷（約 0°C）。舒馬瓦山區年降水量可達 1,500–1,800mm，而盆地內部僅約 450mm——這個差異直接影響農業型態。</li>
+<li><strong>土壤</strong>：波希米亞地塊的古老花崗岩和片麻岩經過數千萬年風化，形成肥沃的棕色森林土（cambisols），但排水性不佳，適合黑麥、燕麥和馬鈴薯，而非小麥（這解釋了為什麼捷克飲食以麵糰（knedlíky）為主食，而非麵包）。</li>
+<li><strong>易北河缺口</strong>（Elbe Sandstone Mountains / 捷克瑞士）：易北河切穿厄爾士山脈形成的砂岩峽谷地貌，是中歐最獨特的自然景觀之一——行程後段會經過。</li>
+</ul>
+<hr>
+<h2 id="今日看點對照你的航班對應的地理景觀">今日看點對照：你的航班對應的地理景觀</h2>
+<p>當你從臺北飛往布拉格（以中國航空 CI067 為例，約 14 小時），窗外的地貌變遷本身就是一堂地理課：</p>
+<table>
+<thead>
+<tr>
+<th>飛行階段</th>
+<th>底下是什麼</th>
+<th>地理意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1 hr</td>
+<td>台灣海峽→中國東南沿海</td>
+<td>歐亞大陸板塊邊緣，越過海岸線進入亞洲內陸</td>
+</tr>
+<tr>
+<td>2–5 hr</td>
+<td>中國內陸（黃土高原/戈壁邊緣）</td>
+<td>從東亞季風區進入乾旱大陸性氣候帶</td>
+</tr>
+<tr>
+<td>5–7 hr</td>
+<td>中亞草原（哈薩克）</td>
+<td>歐亞草原帶——數千年來游牧民族的「高速公路」</td>
+</tr>
+<tr>
+<td>7–8 hr</td>
+<td>烏拉爾山脈</td>
+<td><strong>歐亞界線</strong>——越過這條低矮山脈就進入了歐洲</td>
+</tr>
+<tr>
+<td>8–11 hr</td>
+<td>東歐平原（俄羅斯→白俄羅斯→波蘭）</td>
+<td>北歐平原，無險可守的大片農田，解釋了為什麼波蘭歷史充滿被瓜分的命運</td>
+</tr>
+<tr>
+<td>11–14 hr</td>
+<td>波蘭→蘇台德山脈→波希米亞盆地</td>
+<td>下降前最後的山脈屏障——越過它，你就進入了四面環山的波希米亞</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="三個哇原來是這樣的細節">三個「哇，原來是這樣」的細節</h3>
+<ol>
+<li>
+<p><strong>波希米亞盆地的形狀像一個天然城堡</strong>，四面被平均 800–1,600m 的山脈圍住，只有易北河一個缺口——這解釋了為什麼中世紀的波希米亞能維持高度獨立，1472–1611 年間沒有外國軍隊能進入這片土地。</p>
+</li>
+<li>
+<p><strong>你腳下 14 小時的飛行路線，和一千年前絲路商人走的路線在本質上是一樣的</strong>——都是沿著「歐亞草原走廊」往西北走，在烏拉爾山脈進入歐洲。只是你的速度是他們的 100 倍。</p>
+</li>
+<li>
+<p><strong>漢堡港有一塊土地是捷克租來的</strong>，直到 2028 年為止——Moldauhafen（「伏爾塔瓦港」）是《凡爾賽條約》給捷克斯洛伐克的補償，讓這個內陸國能在漢堡港擁有自己的碼頭。這塊 30,000 平方公尺的土地，是捷克在法理上離海最近的地方。</p>
+</li>
+</ol>
+<hr>
+<h2 id="參考來源">參考來源</h2>
+<ul>
+<li>Britannica — Bohemian Massif：https://www.britannica.com/place/Bohemian-Massif</li>
+<li>Wikipedia — Bohemian Massif：https://en.wikipedia.org/wiki/Bohemian_Massif</li>
+<li>Britannica — History of Prague：https://www.britannica.com/place/Prague/History</li>
+<li>Reddit r/AskHistory — How was Prague so developed in the Middle Ages：https://www.reddit.com/r/AskHistory/comments/1hn52m5/</li>
+<li>Wikipedia — Czech Republic（Geography）：https://en.wikipedia.org/wiki/Czech_Republic</li>
+<li>Cambridge UP — The Elbe River, Socialist Security, and East Germany’s Borders：https://www.cambridge.org/core/journals/central-european-history/article/river-runs-through-it-the-elbe-socialist-security-and-east-germanys-borders/EACFD112DC3CFDA03BB4181A4430A181</li>
+<li>Hungarian Historical Review — Silver and Spices in the Runtinger Trade with Prague：https://hunghist.org/83-articles/812-2022-3-scheltens</li>
+<li>Kutná Hora — Czech Radio：https://english.radio.cz/kutna-horas-italian-courtyard-and-silver-mining-history-8560957</li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(0);return false">← Day0</a>
+      <a href="#" class="pagination-link" onclick="showDay(2);return false">Day2 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day2-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(1);return false">← Day1</a>
+      <a href="#" class="next-link" onclick="showDay(3);return false">Day3 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 2</div>
+    <h1>Day2 — 溫泉水療與貴族莊園：卡羅維瓦利 + 赫盧博卡城堡</h1>
+    <div class="tag-list"><span class="tag">捷克</span><span class="tag">卡羅維瓦利</span><span class="tag">赫盧博卡城堡</span><span class="tag">溫泉文化</span><span class="tag">Schwarzenberg</span><span class="tag">spa</span><span class="tag">波希米亞</span></div>
+  </header>
+  
+<hr>
+<h2 id="卡羅維瓦利karlovy-vary-karlsbad">卡羅維瓦利（Karlovy Vary / Karlsbad）</h2>
+<blockquote>
+<p>一座因溫泉而生的城市，從查理四世的一次狩獵傳說開始，發展成歐洲貴族最時髦的「排毒社交場」。</p>
+</blockquote>
+<h3 id="一句話定位">一句話定位</h3>
+<p>卡羅維瓦利（德語 Karlsbad，意為「查理的浴場」）是捷克最大、歐洲最著名的溫泉鎮，擁有超過 650 年的療養傳統，13 個療效泉眼分佈在泰普拉河（Teplá）河谷兩岸。</p>
+<h3 id="時間線">時間線</h3>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~1358</td>
+<td>查理四世狩獵時「發現」溫泉。傳說他的獵犬追逐一頭鹿，鹿躍入溫泉後傷口痊癒。查理四世親自浸泡後腿傷也好轉，遂下令在此建城</td>
+</tr>
+<tr>
+<td>1370</td>
+<td>查理四世頒授皇家城鎮特權</td>
+</tr>
+<tr>
+<td>1522</td>
+<td>醫生 Václav Payer 首倡飲泉療法（在此之前僅用浸泡）</td>
+</tr>
+<tr>
+<td>18 世紀末</td>
+<td>David Becher 醫生建立現代飲泉準則：定量、搭配散步與飲食控制</td>
+</tr>
+<tr>
+<td>19 世紀</td>
+<td>黃金時代——全歐洲貴族湧入，建造 mill colonnade（磨坊柱廊，1881）、hot spring colonnade（熱泉柱廊，1975）等標誌建築</td>
+</tr>
+<tr>
+<td>1948</td>
+<td>共產黨國有化所有溫泉設施；德語人口被驅逐</td>
+</tr>
+<tr>
+<td>1989 後</td>
+<td>天鵝絨革命後重新向西方遊客開放</td>
+</tr>
+</tbody>
+</table>
+<h3 id="空間-x-城市規劃">空間 x 城市規劃</h3>
+<p>卡羅維瓦利的城市佈局完全以溫泉為中心。泰普拉河狹窄的河谷決定了城市的線性發展：所有主要溫泉沿河排列，旅客沿著河岸的 colonnade（柱廊）來回行走，從一個泉眼走到另一個。這種「<strong>走喝療法</strong>」（moving cure）本身就是療程的一部分——醫生囑咐病人每天步行特定公里數，在不同溫度與礦物質比例的泉眼喝定量的水。</p>
+<p>城市的核心景觀是沿河的五座柱廊：<strong>磨坊柱廊</strong>（Mlýnská kolonáda，1881，新文藝復興風格的 124 公尺長廊）、<strong>熱泉柱廊</strong>（Vřídelní kolonáda，現代玻璃結構）、<strong>市場柱廊</strong>（Tržní kolonáda，輕盈的鑄鐵結構）以及城堡柱廊與公園柱廊。與日本溫泉不同，這裡的浴場大多在酒店內部，公共空間留給了「喝」的儀式——這是一種從 16 世紀發展起來的獨特歐洲 spa 文化。</p>
+<h3 id="人-x-權力">人 x 權力</h3>
+<p>卡羅維瓦利的客群名單本身就是一部 19 世紀歐洲文化名人錄：</p>
+<ul>
+<li><strong>歌德</strong>（Johann Wolfgang von Goethe）：最忠實的粉絲。1785–1823 年間造訪 <strong>13 次</strong>，累計住了近 <strong>3 年</strong>。他曾在信中寫：「卡羅維瓦利給了我全新的存在。」他甚至考慮在此定居。今天城內有 Goethe Trail 紀念步道</li>
+<li><strong>貝多芬</strong>（Ludwig van Beethoven）：1812 年在 <strong>Grandhotel Pupp</strong> 的捷克廳舉辦慈善音樂會，為火災受災戶募款，但貴賓們出手吝嗇，令他非常失望</li>
+<li><strong>蕭邦</strong>（Frédéric Chopin）：1835 年 8–9 月在此與父母進行了此生最後一次團聚</li>
+<li><strong>馬克思</strong>（Karl Marx）：在此療養期間寫作《資本論》手稿。史達林時期的教科書將馬克思在此寫作視為一個宣傳亮點</li>
+<li><strong>彼得大帝</strong>（Peter the Great）：1711 年兩度造訪，是這裡最早的重量級俄國訪客</li>
+<li><strong>佛洛伊德</strong>（Sigmund Freud）：七次前來療養</li>
+<li><strong>巴哈</strong>（Johann Sebastian Bach）、<strong>布拉姆斯</strong>（Johannes Brahms）、<strong>帕格尼尼</strong>（Niccolò Paganini）、<strong>李斯特</strong>（Franz Liszt）</li>
+</ul>
+<blockquote>
+<p>哇，原來是這樣：歌德在這裡待了近三年——比多數觀光客待在一座歐洲城市的時間長一百倍。他是真正來「生活」的，不是來打卡的。</p>
+</blockquote>
+<h3 id="錢-x-經濟">錢 x 經濟</h3>
+<p>卡羅維瓦利的經濟史是一部從「貴族療養」到「大眾醫療旅遊」再到「影展 + 全球化觀光」的轉型史。</p>
+<ul>
+<li><strong>19 世紀的療養產業鏈</strong>：貴族每年夏天來此住 3–6 週，帶動了旅館、餐飲、馬車、裁縫、珠寶、印刷（社交名冊）等完整配套產業</li>
+<li><strong>溫泉鹽（Karlsbader Sprudelsalz）</strong> 的專賣是城市財政的重要來源，也資助了許多公共建設</li>
+<li><strong>Becherovka</strong>：1807 年起從藥房販售的「English Bitter」（英國苦酒）成長為捷克國酒。1880 年代 Johann Becher 接手後正式商業化，今天年產量超過 700 萬公升</li>
+<li><strong>卡羅維瓦利國際電影節</strong>（KVIFF）：1946 年創立，是歐洲第二古老的電影節（僅次於威尼斯），每年 7 月吸引約 14 萬張門票銷售</li>
+</ul>
+<h3 id="文化">文化</h3>
+<ul>
+<li><strong>溫泉杯社交學</strong>（Lázeňský pohárek）：卡羅維瓦利的標誌性器物——扁平的陶瓷杯，杯側有長嘴（drinking spout），目的是讓熱水在流經長嘴時降到適飲溫度。旅客一手持杯、一手持「溫泉餅」（kolonáda 小圓餅，類似薄脆 waffle），邊走邊喝，形成獨特的社交節奏</li>
+<li><strong>Becherovka 的傳奇配方</strong>：32 種草藥與香料調配，配方只存放在兩個保險箱（Karlovy Vary 與巴黎 Pernod Ricard 總部），全球只有 <strong>2 人</strong> 知道完整配方。為了保密，公司甚至向供應商分批訂購不同草藥，混淆實際用量</li>
+<li><strong>007《皇家夜總會》</strong>：2006 年 Daniel Craig 版 Bond 電影中，Grandhotel Pupp 化身蒙特內哥羅的 Hotel Splendide；<strong>Imperial Spa（Císařské lázně）</strong> 的 Zander Hall 內部被改造為 Casino Royale 的賭場場景。磨坊柱廊則扮演黑山火車站</li>
+</ul>
+<h3 id="生態-x-地理">生態 x 地理</h3>
+<p>卡羅維瓦利的溫泉起源於<strong>埃格爾地塹（Eger Graben）</strong>——一條穿過西波希米亞的地質斷層帶。深層地下水經由斷層裂隙上升，在 2,000 公尺深的花崗岩層中被地熱加熱至 73°C，溶解了沿途的礦物質，最終以碳酸氫鈉-硫酸鈉型泉水湧出。</p>
+<p>化學成分：總礦化度 <strong>~6.4 g/L</strong>，pH 6.8–7.0，游離 CO₂ 含量 250–1,600 mg/L。水中富含超過 40 種對人體有益的礦物質與微量元素（鈉、鈣、鎂、鉀、硫酸鹽、氯化物、碳酸氫鹽、甚至微量鋰與溴）。</p>
+<blockquote>
+<p>哇，原來是這樣：無論你在城裡哪個泉眼喝水，水都來自同一個地下湖。溫度與二氧化碳濃度的不同（30–72°C），以及不同泉眼管道流速的差異，創造了從「通便」到「止瀉」的不同療效。</p>
+</blockquote>
+<h3 id="今日看點對照">今日看點對照</h3>
+<p><strong>你會看到</strong>：磨坊柱廊邊的人群手持扁平溫泉杯、從不同水龍頭接水喝。
+<strong>背後的故事</strong>：每一口溫泉水的溫度和來源決定了它的療效——低溫泉（&lt;50°C）傾向腹瀉效果，高溫泉（&gt;50°C）傾向收斂作用。如果你仔細看，每個出水口旁邊的牌子上都標著溫度和礦物質數據。</p>
+<hr>
+<h2 id="赫盧博卡城堡hlubok-nad-vltavou-schloss-frauenberg">赫盧博卡城堡（Hluboká nad Vltavou / Schloss Frauenberg）</h2>
+<blockquote>
+<p>一座從 13 世紀哥德堡壘變身而成的「伏爾塔瓦河上的溫莎城堡」，見證了波希米亞最富有貴族家族 Schwarzenberg 的崛起、現代化嘗試與最終被沒收的命運。</p>
+</blockquote>
+<h3 id="一句話定位">一句話定位</h3>
+<p>赫盧博卡城堡位於南波希米亞伏爾塔瓦河畔，被譽為「捷克最美麗的城堡」。現存面貌是 1840–1871 年間 Schwarzenberg 家族以英國溫莎城堡為藍本改建的新哥德式浪漫主義傑作。</p>
+<h3 id="時間線">時間線</h3>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 世紀</td>
+<td>波希米亞國王 Přemysl Otakar II 建造哥德式守衛堡壘</td>
+</tr>
+<tr>
+<td>1661</td>
+<td>Jan Adolf I von Schwarzenberg 購入城堡，開啟 Schwarzenberg 時代</td>
+</tr>
+<tr>
+<td>18 世紀初</td>
+<td>Adam František 改建為巴洛克莊園</td>
+</tr>
+<tr>
+<td>1837</td>
+<td>Johann Adolf II 與夫人 Eleonora 參加維多利亞女王加冕禮，受溫莎城堡震撼</td>
+</tr>
+<tr>
+<td>1840–1871</td>
+<td>大改建：維也納建築師 Franz Beer + F. D. Deworetzky 操刀，將城堡改為新哥德式</td>
+</tr>
+<tr>
+<td>1939</td>
+<td>末代主人 Adolf Schwarzenberg 為躲避納粹流亡美國</td>
+</tr>
+<tr>
+<td>1947</td>
+<td><strong>Lex Schwarzenberg</strong>（第 143/1947 號法）——捷克國會專門針對 Schwarzenberg 家族的財產沒收法案，不附補償</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>城堡開放參觀；騎術學校改建為 Aleš 南波希米亞畫廊</td>
+</tr>
+</tbody>
+</table>
+<h3 id="空間-x-城市規劃">空間 x 城市規劃</h3>
+<p>城堡選址在南波希米亞一個俯瞰伏爾塔瓦河的岩岬上，從最初的中世紀堡壘就佔據了戰略制高點。19 世紀的改建不僅改變了建築風格，也徹底重塑了整個景觀：</p>
+<ul>
+<li><strong>英式園林</strong>（English park）：佔地 <strong>1.9 平方公里（190 公頃）</strong>，是波希米亞最大的景觀公園之一。城堡周圍的經濟林、漁池（自 15 世紀就養殖的魚塘）、雉雞園與林蔭大道被整合成一片浪漫主義的「理想化自然」景觀</li>
+<li><strong>與溫莎的對話</strong>：白色塔樓、雉堞、尖拱窗——這些元素在捷克鄉間顯得格外突兀，卻正是 19 世紀浪漫主義貴族對「中世紀騎士精神」的刻意懷舊</li>
+</ul>
+<blockquote>
+<p>哇，原來是這樣：整座城堡的改建不只是美學決定，更是一套完整的景觀工程——Schwarzenberg 家族同時在周圍 20 平方公里範圍內進行了植樹造林、魚塘整治和道路鋪設，使城堡與自然景觀形成一個統一的「浪漫主義作品」。</p>
+</blockquote>
+<h3 id="人-x-權力">人 x 權力</h3>
+<p><strong>Schwarzenberg 家族</strong>是波希米亞貴族權力結構的縮影：</p>
+<ul>
+<li>起源於 <strong>12 世紀的法蘭克尼亞（Franconia）</strong>，最初是 Seinsheim 家族的一支</li>
+<li>1429 年獲封 Schwarzenberg 男爵；1599 年升伯爵；1670 年升神聖羅馬帝國親王</li>
+<li>1661 年通過婚姻聯盟獲得 Eggenberg 家族在波希米亞的龐大領地，一躍成為<strong>波希米亞最大地主</strong></li>
+<li>一戰前僅在捷克就擁有 <strong>176,146 公頃</strong>（農田、森林、魚塘），加上礦場、啤酒廠、糖廠、鋸木廠、磚窯與石灰窯，是當時歐洲最富有的家族之一</li>
+<li>1837 年 Johann Adolf II 與夫人 Eleonora 參加維多利亞女王加冕禮，歸後下令將赫盧博卡城堡仿照溫莎城堡改建——這是 19 世紀中歐貴族對英國文化與政治制度的崇拜表現</li>
+</ul>
+<p><strong>Lex Schwarzenberg（1947）</strong>: 二戰後捷克政府本想用貝奈斯法令（Beneš Decrees）沒收 Schwarzenberg 財產，但因 Adolf Schwarzenberg 是反納粹的捷克公民，法令不適用。於是國會於 1947 年 7 月 10 日專門通過第 143/1947 號法，<strong>針對單一家族</strong> 的土地與產業進行無償沒收——這種「針對特定人的法律」違反了 1920 年捷克斯洛伐克憲法的基本原則，憲法學家至今認為它是捷克法律史上最嚴重的汙點之一。</p>
+<h3 id="錢-x-經濟">錢 x 經濟</h3>
+<p>Schwarzenberg 家族的財富根基在於<strong>精密的莊園經濟管理</strong>：</p>
+<ul>
+<li><strong>林業</strong>：17 世紀末 Johann Adolf von Schwarzenberg 頒布了系統性的森林經營指令，成為中歐最早的現代化林業管理之一。木材沿 <strong>Schwarzenberg 運河</strong>（Schwarzenberský plavební kanál）漂流至維也納</li>
+<li><strong>漁業</strong>：南波希米亞的魚塘系統（如 Bezdrev 魚塘，建於 15 世紀末）是家族的穩定收入來源</li>
+<li><strong>工業化先驅</strong>：Adolf Schwarzenberg 引進現代農業技術、建造水力發電站，改善工人居住條件</li>
+<li><strong>教育改革</strong>：1800 年在 Zlatá Koruna 創辦林業學校，1801 年在城堡內設立 Schwarzenberg 經濟學院</li>
+</ul>
+<h3 id="文化">文化</h3>
+<ul>
+<li>城堡擁有捷克最精美的<strong>法蘭德斯掛毯</strong>（Flemish tapestries）收藏</li>
+<li>木雕天花板與鑲板是 19 世紀伊莉莎白風格復興的極致表現，幾乎每間房間都有雕刻</li>
+<li>圖書館藏書約 <strong>12,000 冊</strong>，反映家族對科學、林業與農業的長期投入</li>
+<li>1990–2000 年代捷克外交部長 <strong>Karel Schwarzenberg</strong>（2007–2009；2010–2013 任職）是家族後裔，他的政治生涯象徵了貴族家族在後共產時代的迴歸</li>
+</ul>
+<blockquote>
+<p>哇，原來是這樣：赫盧博卡城堡其實從未被 Schwarzenberg 家族當作<strong>永久住所</strong>——他們主要居住在南邊的 Český Krumlov（契斯基庫倫洛夫）。赫盧博卡更像是一座「展示性莊園」與狩獵別墅，家族只有部分時間在此居住，但卻投入了天文數字的資金進行改建。</p>
+</blockquote>
+<h3 id="生態-x-地理">生態 x 地理</h3>
+<p>城堡所在的南波希米亞屬於 Blanský 森林與 Šumava（波希米亞森林）之間的低地，伏爾塔瓦河在此形成寬廣的河谷。Schwarzenberg 的經營哲學是將<strong>經濟效益與景觀美學結合</strong>：同樣一片森林，既提供採伐收益，也是鹿群棲息地與貴族狩獵場；魚塘既養魚供市場銷售，也成為景觀公園的一部分。</p>
+<h3 id="今日看點對照">今日看點對照</h3>
+<p><strong>你會看到</strong>：城堡外牆純白的哥德復興塔樓、伊莉莎白風格室內裝潢、雕花木天花板的每吋細節。
+<strong>背後的故事</strong>：當你走進城堡的接待廳，注意牆上掛著的家族徽章——三根羽毛與火焰圖案。徽章的最上方刻著拉丁格言「<strong>NIL NISI RECTUM</strong>」（ nothing but what is right）。這句格言在 1947 年被 Lex Schwarzenberg 野蠻踐踏的諷刺，是這座城堡最沉重的歷史對話。</p>
+<p><strong>對比問題：捷克 spa 與日本溫泉</strong></p>
+<p>捷克溫泉文化 vs. 日本溫泉文化，有一個核心差異可以一句話說明：<strong>日本是「泡」的文化，捷克是「喝」的文化。</strong></p>
+<p>日本溫泉強調浸泡（入浴／つかる），在礦物質熱水中長時間放鬆，伴有嚴格的清洗禮儀與裸湯規範；卡羅維瓦利的核心療程則是 <strong>飲泉療法（drinking cure）</strong>——醫生開處方指定每天從哪幾個泉眼、以什麼溫度、喝多少毫升。</p>
+<p>此外，捷克 spa 配備完整的醫療前診：住院醫生評估後開立個別化療程（含礦泉水浴、泥敷、CO₂ 按摩、飲食控制），療程通常 1–3 週，屬於「醫療旅遊」範疇。日本溫泉雖然也有「湯治」（toji）傳統，但大眾旅遊層面上更偏向「休閒養生」而非「醫療處方」。</p>
+<p>一個有趣的歷史連結：日本明治時期德籍御醫 <strong>Erwin von Baelz</strong> 熟悉卡羅維瓦利的溫泉模式，他協助將日本草津溫泉（Kusatsu）推廣為歐洲風格的健康度假地——卡羅維瓦利與日本溫泉之間存在一條意想不到的歷史脈絡。</p>
+<hr>
+<h2 id="來源">來源</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Karlovy_Vary">Karlovy Vary - Wikipedia</a></li>
+<li><a href="https://www.karlovy-vary.cz/en/about-karlovy-vary/balneology-and-springs">Karlovy Vary thermal springs balneology</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hlubok%C3%A1_Castle">Hluboká Castle - Wikipedia</a></li>
+<li><a href="https://english.radio.cz/becherovka-unique-herbal-liquor-karlovy-vary-8717307">Becherovka history - English Radio</a></li>
+<li><a href="https://english.radio.cz/lex-schwarzenberg-controversial-ruling-still-stirs-emotion-czechia-8755384">Lex Schwarzenberg - Radio Prague International</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Karlovy_Vary_International_Film_Festival">Karlovy Vary International Film Festival - Wikipedia</a></li>
+<li><a href="https://movie-locations.com/movies/c/Casino-Royale-2006.php">Casino Royale filming locations - Karlovy Vary</a></li>
+<li><a href="https://oncereadme.com/en/etiquette/manners/japan-vs-europe-spa-etiquette-guide">Japanese vs European spa culture comparison</a></li>
+<li><a href="https://en.wikipedia.org/wiki/House_of_Schwarzenberg">House of Schwarzenberg - Wikipedia</a></li>
+<li><a href="https://cs.wikipedia.org/wiki/Schwarzenbergov%C3%A9">Schwarzenberg家族財產規模 - Czech Wikipedia</a></li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(1);return false">← Day1</a>
+      <a href="#" class="pagination-link" onclick="showDay(3);return false">Day3 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day3-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(2);return false">← Day2</a>
+      <a href="#" class="next-link" onclick="showDay(4);return false">Day4 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 3</div>
+    <h1>Day3 — 中世紀古鎮與鹽城：庫倫洛夫 + 薩爾茲堡</h1>
+    <div class="tag-list"><span class="tag">捷克</span><span class="tag">奧地利</span><span class="tag">中世紀</span><span class="tag">巴洛克</span><span class="tag">鹽礦</span><span class="tag">UNESCO</span><span class="tag">莫札特</span><span class="tag">真善美</span><span class="tag">城市規劃</span></div>
+  </header>
+  
+<blockquote>
+<p>一個是被伏爾塔瓦河 S 彎圈住的中世紀標本，一個是靠「白金」鹽礦養出來的神權巴洛克之城——庫倫洛夫與薩爾茲堡，分別代表中歐城市規劃的兩種極致：順應地形的有機生長，與統治者意志的強勢改造。</p>
+</blockquote>
+<hr>
+<h2 id="庫倫洛夫esk-krumlov-bhmisch-krumau">庫倫洛夫（Český Krumlov / Böhmisch Krumau）</h2>
+<h3 id="時間線">時間線</h3>
+<table>
+<thead>
+<tr>
+<th>年代</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>約 1250</td>
+<td>Vítkovci 家族建立城堡，地名源自古德語 <em>krumme Au</em>（彎曲河濱草地）</td>
+</tr>
+<tr>
+<td>1302</td>
+<td>Krumlov 支系絕嗣，領地轉入 Rožmberk（Rosenberg）家族手中</td>
+</tr>
+<tr>
+<td>1302–1601</td>
+<td>Rožmberk 家族統治，為波希米亞王國第二大貴族</td>
+</tr>
+<tr>
+<td>15–16 世紀</td>
+<td>靠鯉魚養殖系統（特熱邦 Třeboň 盆地）累積巨額財富</td>
+</tr>
+<tr>
+<td>1601</td>
+<td>末代領主 Petr Vok 因債務將城堡賣予皇帝魯道夫二世</td>
+</tr>
+<tr>
+<td>1622</td>
+<td>三十年戰爭後，領地落入 Eggenberg 家族</td>
+</tr>
+<tr>
+<td>1719</td>
+<td>轉入 Schwarzenberg 家族，直至 1947 年</td>
+</tr>
+<tr>
+<td>1765–1766</td>
+<td>Schwarzenberg 改建城堡巴洛克劇院</td>
+</tr>
+<tr>
+<td>1945.5.7</td>
+<td>美軍第三軍團進駐，德軍未在此設防，城市完整保存</td>
+</tr>
+<tr>
+<td>1992</td>
+<td>登錄 UNESCO 世界遺產（第 617 號）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="空間-城市規劃伏爾塔瓦河的地理囚籠">空間 × 城市規劃：伏爾塔瓦河的「地理囚籠」</h3>
+<p>Český Krumlov 的城市形態完全由地形決定。伏爾塔瓦河在此切出一個近乎封閉的 U 形曲流（meander），將舊城區圈成一座天然半島——三面環水，僅一面（東側）以陸地連接外界。</p>
+<p><strong>城堡為什麼在彎道高處？</strong></p>
+<ul>
+<li>城堡座落在曲流內側的岩石峭壁上（今日仍稱 Hrádek），佔據全城制高點。</li>
+<li>防禦邏輯：天然水障 + 高差，使攻擊者只能從狹窄的陸側接近，攻城難度極高。</li>
+<li>同時，城堡居高臨下控制河上渡口與貿易路線，兼具防禦與經濟控制功能。</li>
+</ul>
+<p><strong>多節點發展（multi-nodal development）</strong></p>
+<ul>
+<li>城市分為兩個主要歷史聚落：城堡下方的 <strong>Latrán</strong>（拉丁語 <em>latus</em> = 側邊）與曲流半島上的 <strong>舊城區</strong>（以中央廣場 Naměstí Svornosti 為核心）。</li>
+<li>Latrán 沿河平行發展，街廓狹長，住著城堡的侍從、工匠與商人。</li>
+<li>舊城區街道呈不規則放射狀，由中央廣場向外延伸至城門（Horní Brána、Kájovská Brána、Dolní Brána）。</li>
+<li>這種有機佈局未經文藝復興時期的幾何重整，因此保留了 14 世紀以來的中世紀街道紋理。</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>從城堡塔樓（Castle Tower）俯瞰，你可以清楚看到伏爾塔瓦河的 S 彎如何「圈住」舊城區。這個視角是中世紀城市規劃與地理條件互動的最佳示範。</p>
+</div>
+</div>
+<h3 id="人-權力romberkrosenberg家族波希米亞的國中之國">人 × 權力：Rožmberk（Rosenberg）家族——「波希米亞的國中之國」</h3>
+<p>Rožmberk 家族在 1302–1601 年間統治南波希米亞廣大領地，是捷克歷史上僅次於國王最有權力的貴族世家。</p>
+<ul>
+<li><strong>「國中之國」</strong>：Rožmberk 擁有自己的行政體系、法院、軍隊，以及徵稅權。其領地有時被稱為「Rožmberk 領主轄區」（rožmberské dominium）。</li>
+<li><strong>家族徽章</strong>：銀底上的一朵紅五瓣玫瑰（růže），至今在南波希米亞隨處可見。</li>
+<li><strong>政治定位</strong>：16 世紀時，Rožmberk 領主在波希米亞貴族等級制度中位列第一——僅次於國王。</li>
+<li><strong>末代領主 Petr Vok z Rožmberka</strong>（1539–1611）：他無嗣而終，1611 年家族絕嗣，結束了三百年的統治。他因龐大債務被迫在 1601 年賣掉 Krumlov 城堡。</li>
+</ul>
+<h3 id="錢-經濟鯉魚養殖全歐洲最大的人工魚塘系統">錢 × 經濟：鯉魚養殖——全歐洲最大的人工魚塘系統</h3>
+<ul>
+<li>12 世紀，修道院首先開始在捷克境內建造魚塘養殖鯉魚，因齋戒期間禁肉不禁魚。</li>
+<li>14 世紀查理四世大力推廣：「我命令所有莊園和城鎮努力建設魚塘，以便有充足的魚來養活人民。」</li>
+<li><strong>Rožmberk 家族</strong> 在 15–16 世紀將此產業推向巔峰，聘請了當時最著名的魚塘工程師：
+<ul>
+<li><strong>Štěpánek Netolický</strong>（約 1460–1538）：設計了全長約 45 公里的黃金運河（Zlatá stoka），從 Lužnice 河引水灌溉整個 Třeboň 盆地的魚塘網絡。</li>
+<li><strong>Jakub Krčín z Jelčan</strong>（1535–1604）：Rožmberk 家族的總管，建造了 <strong>Rožmberk 魚塘</strong>（Rybník Rožmberk，面積 489 公頃，世界最大養殖魚塘）和 <strong>Svět 魚塘</strong>。他的名言：「即使最差的土地，也能靠池塘變成黃金。」</li>
+</ul>
+</li>
+<li>16 世紀巔峰期，波希米亞的魚塘總面積達 <strong>180,000 公頃</strong>（約半個臺灣面積的魚塘）。</li>
+<li>鯉魚不僅供應本地，還出口到鄰國——魚是中世紀最重要的蛋白質來源之一。</li>
+</ul>
+<h3 id="文化">文化</h3>
+<ul>
+<li><strong>城堡巴洛克劇院</strong>（Baroque Theatre）：1765–1766 年由 Josef Adam ze Schwarzenberg 改建，保留了原始舞台機械、布景、服裝與道具。
+<ul>
+<li>全球僅存的四座 18 世紀巴洛克劇院之一，與瑞典 Drottningholm 劇院並列為世界唯二保留完整原始舞台機械的劇院。</li>
+<li>場景更換僅需 <strong>8–12 秒</strong>，由 8–12 名操作員透過地下的木製絞盤與繩索系統完成。</li>
+<li>保存了 13 套基本場景（城市、花園、森林、軍營、港口、監獄等）、573 件原始服裝、2,400 件道具與 50 台特效機器（可模擬風聲、雷聲）。</li>
+<li>從 1966 年關閉修復至 1997 年才重新開放，目前約 90% 的收藏已完成修復。</li>
+</ul>
+</li>
+<li><strong>Rožmberk 圖書館</strong>：收藏了 2,400 卷 17–19 世紀的劇本、歌詞與樂譜，是研究巴洛克戲劇的重要檔案。</li>
+<li>每年六月的 <strong>五瓣玫瑰節</strong>（Slavnosti pětilisté růže）：全城回到中世紀，街道上滿是古裝、市集與騎士競技。</li>
+</ul>
+<h3 id="生態-地理伏爾塔瓦河的塑造力">生態 × 地理：伏爾塔瓦河的塑造力</h3>
+<ul>
+<li>伏爾塔瓦河（Vltava / Moldau）是捷克最長的河流（全長 430 公里），由南向北流經 Český Krumlov。</li>
+<li>河曲是在花崗岩地層上經數萬年侵蝕形成的深切曲流（incised meander），創造了天然的防禦屏障。</li>
+<li>南波希米亞多湖泊與沼澤，原本不利農業，但這個「缺點」被 Rožmberk 家族轉化為魚塘養殖的優勢——充分體現「地理限制即經濟機會」的邏輯。</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">三個「哇」細節</div>
+<div class="callout-content"><ol>
+<li><strong>世界最大養殖魚塘</strong> Rožmberk 面積 489 公頃，比臺北市大安森林公園大 18 倍。</li>
+<li><strong>巴洛克劇院的場景切換只用 8–12 秒</strong>——比現代劇院拉幕還快，全靠 1766 年的原始木製機械。</li>
+<li><strong>1945 年美軍兵不血刃解放</strong>——德軍未在此設防，Český Krumlov 逃過了二戰轟炸，城區完整保存。</li>
+</ol>
+</div>
+</div>
+<hr>
+<h2 id="薩爾茲堡salzburg">薩爾茲堡（Salzburg）</h2>
+<h3 id="時間線">時間線</h3>
+<table>
+<thead>
+<tr>
+<th>年代</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>約前 600 年</td>
+<td>凱爾特人在 Dürrnberg 開始開採鹽礦</td>
+</tr>
+<tr>
+<td>約前 400 年</td>
+<td>哈爾施塔特文化（Hallstatt）時期，鹽礦進入高產</td>
+</tr>
+<tr>
+<td>15 BCE</td>
+<td>羅馬人征服 Noricum 王國，建立 Juvavum 聚落</td>
+</tr>
+<tr>
+<td>696</td>
+<td>聖 Rupert 建立聖彼得修道院，薩爾茲堡開始基督教化</td>
+</tr>
+<tr>
+<td>798</td>
+<td>升格為大主教區（Archbishopric）</td>
+</tr>
+<tr>
+<td>1077</td>
+<td>主教 Gebhard 開始建造 Hohensalzburg 要塞</td>
+</tr>
+<tr>
+<td>1191</td>
+<td>主教團重新控制 Dürrnberg 鹽礦</td>
+</tr>
+<tr>
+<td>1278</td>
+<td>正式成為神聖羅馬帝國的采邑主教區（Prince-Archbishopric）</td>
+</tr>
+<tr>
+<td>1587–1612</td>
+<td>Wolf Dietrich von Raitenau 在位，主導巴洛克城市改造</td>
+</tr>
+<tr>
+<td>1606</td>
+<td>建造 Altenau 城堡（今日的 Mirabell 宮）予情婦 Salome Alt</td>
+</tr>
+<tr>
+<td>1756</td>
+<td>莫札特出生</td>
+</tr>
+<tr>
+<td>1781</td>
+<td>莫札特與 Colloredo 主教決裂，被踢出門後逃往維也納</td>
+</tr>
+<tr>
+<td>1803</td>
+<td>拿破崙解散采邑主教區，世俗化為薩爾茲堡選帝侯國</td>
+</tr>
+<tr>
+<td>1805</td>
+<td>併入奧地利帝國</td>
+</tr>
+<tr>
+<td>1965</td>
+<td>《真善美》電影上映</td>
+</tr>
+<tr>
+<td>1996</td>
+<td>薩爾茲堡舊城區登錄 UNESCO 世界遺產</td>
+</tr>
+</tbody>
+</table>
+<h3 id="空間-城市規劃巴洛克與神權的空間宣言">空間 × 城市規劃：巴洛克與神權的空間宣言</h3>
+<ul>
+<li>薩爾茲堡的舊城區（Altstadt）座落在 <strong>Salzach 河</strong>兩岸，左岸（老城）被 Mönchsberg 與 Festungsberg 兩座山丘夾峙。</li>
+<li><strong>Hohensalzburg 要塞</strong>（1077 年始建，歷代擴建）矗立在 Festungsberg 山頂，是全中歐規模最大、保存最完整的中世紀要塞之一，象徵主教對城市與領土的絕對控制。</li>
+<li><strong>Wolf Dietrich von Raitenau（1559–1617）</strong>：他是薩爾茲堡巴洛克化的關鍵人物。
+<ul>
+<li>受義大利文藝復興與巴洛克建築啟發（他曾在羅馬就讀 Collegium Germanicum），決心將薩爾茲堡打造成「北方的羅馬」。</li>
+<li>1598 年聖誕夜，羅馬式主教座堂被大火燒毀。Wolf Dietrich 順勢下令拆除教堂廢墟與周邊 55 棟民宅，為巴洛克大教堂與廣場清出空間。</li>
+<li>他聘請威尼斯建築師 <strong>Vincenzo Scamozzi</strong> 規劃全新的城市軸線：Residenzplatz、Domplatz、Kapitelplatz 三座相連的巴洛克廣場，成為至今不變的城市核心。</li>
+<li>雖然 Wolf Dietrich 在 1612 年因鹽戰（Salzburger Krieg）失利被廢黜，但他的都市計畫由其繼任者 <strong>Markus Sittikus</strong> 與 <strong>Paris Lodron</strong> 完成。</li>
+<li><strong>結果</strong>：薩爾茲堡成為阿爾卑斯山以北最古老的巴洛克城市，被譽為「德國羅馬」。</li>
+</ul>
+</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>站在 Residenzplatz 上，你腳下的方正街區、大教堂的雄偉立面、以及四周統一的建築比例——這一切都是 Wolf Dietrich 在 1600 年左右規劃的結果。</p>
+</div>
+</div>
+<h3 id="人-權力采邑主教既是神父也是君王">人 × 權力：采邑主教——既是神父也是君王</h3>
+<ul>
+<li><strong>采邑主教區（Prince-Archbishopric）</strong> 是神聖羅馬帝國特有的政治制度——主教同時擁有領土的世俗統治權（類似於一個國家元首）。</li>
+<li>薩爾茲堡的采邑主教區從 <strong>1278 年</strong> 存在至 <strong>1803 年</strong>，長達 525 年。主教由大教堂教士會選舉產生，同時對教宗與皇帝負責。</li>
+<li><strong>Wolf Dietrich von Raitenau</strong> 是最具爭議的代表人物：
+<ul>
+<li>28 歲上任，自認為文藝復興式的絕對專制君主（深受 Machiavelli 影響）。</li>
+<li>與市民 Salome Alt 公開同居，育有 15 名子女。1606 年為她在城門外建造 Altenau 城堡（今 Mirabell 宮）。</li>
+<li>1611 年因鹽礦爭議與巴伐利亞開戰，戰敗後被姪子 Markus Sittikus 廢黜，囚禁於 Hohensalzburg 要塞直至 1617 年去世。</li>
+</ul>
+</li>
+<li><strong>Hieronymus von Colloredo（1732–1812）</strong>：末代采邑主教（1772–1803）。
+<ul>
+<li>啟蒙運動的支持者，推行簡化禮儀、縮減音樂開支。</li>
+<li>以莫札特的專制雇主聞名於世。</li>
+<li>1801 年法軍逼近時流亡維也納，1803 年正式放棄世俗權力。</li>
+</ul>
+</li>
+</ul>
+<h3 id="錢-經濟鹽白金與神權國家的命脈">錢 × 經濟：鹽——「白金」與神權國家的命脈</h3>
+<p><strong>為什麼鹽在中世紀如此珍貴？</strong></p>
+<ol>
+<li><strong>防腐</strong>：在沒有冰箱的時代，鹽是唯一可靠的肉類、魚類與蔬菜保存方式。一個國家若無鹽，冬天就無法儲存糧食。</li>
+<li><strong>宗教儀式</strong>：天主教有超過 150 個齋戒日禁肉不禁魚——這意味著大量的魚需要被鹽醃保存。</li>
+<li><strong>貨幣功能</strong>：拉丁語 <em>sal</em>（鹽）衍生出 <em>salarium</em>（鹽津），即英文 <strong>salary</strong>（薪資）的詞源。羅馬士兵的薪餉曾部分以鹽支付。</li>
+<li><strong>象徵意義</strong>：聖經中鹽象徵純潔與永恆的盟約（「你們是地上的鹽」瑪竇福音 5:13）。打翻鹽被視為厄運（達文西《最後的晚餐》中猶大面前即翻倒的鹽罐）。</li>
+<li><strong>社會階層</strong>：中世紀宴會中，鹽罐放在桌上、地位高低以座位「在鹽的上方」（above the salt）或「在鹽的下方」（below the salt）區分。</li>
+</ol>
+<p><strong>薩爾茲堡的鹽經濟</strong></p>
+<ul>
+<li>城市名 <strong>Salzburg</strong> = <strong>Salt Castle</strong>（鹽堡），直接點名鹽是其命脈。</li>
+<li>凱爾特人在 Dürrnberg 的鹽礦開採始於約 <strong>前 600 年</strong>，礦井最深達 280 公尺、最長達 4.5 公里。</li>
+<li>1191 年采邑主教重新控制鹽礦後，鹽的收入成為支撐這個神權國家的主要財源。</li>
+<li><strong>Wolf Dietrich 時期</strong>，Dürrnberg 年產鹽達 <strong>36,000 噸</strong>。鹽的收入讓他能夠大規模進行城市建設。</li>
+<li>1607 年，Hallein 鹽礦首次向公眾開放——這是 <strong>全世界第一個對外開放的鹽礦</strong>。至今約 500 萬人造訪。</li>
+<li>鹽的運輸沿 Salzach 河往下游，形成一條貫穿中歐的「鹽路」（Salzstraße），連接到波希米亞（包括 Český Krumlov）。</li>
+</ul>
+<h3 id="文化">文化</h3>
+<p><strong>莫札特的叛逆（Wolfgang Amadeus Mozart, 1756–1791）</strong></p>
+<ul>
+<li>莫札特出生於薩爾茲堡 Getreidegasse 9 號，父親 Leopold 是主教宮廷樂師。</li>
+<li>他從 17 歲起在主教宮廷任職，年薪 <strong>150 佛羅林</strong>（florin）。</li>
+<li>他痛恨薩爾茲堡的保守與僵化：「我恨薩爾茲堡，這城市連一點刺激都沒有，觀眾席像只有桌子和椅子。」（1778 年信）</li>
+<li><strong>Colloredo 主教</strong> 實施緊縮政策，關閉宮廷劇院、縮減教會音樂規模——對急於創作歌劇的莫札特簡直是窒息。</li>
+<li><strong>1781 年決裂</strong>：莫札特在維也納隨主教團停留期間，要求辭職。主教管家 Count Arco 將他踢出門外（literally “a kick in the arse”）。</li>
+<li>莫札特從此定居維也納，成為歷史上第一批脫離宮廷贊助的 <strong>自由作曲家</strong>——這是音樂史上劃時代的轉折。</li>
+<li>諷刺的是：薩爾茲堡今日最大的觀光招牌，正是這位它曾經驅逐的「逆子」。</li>
+</ul>
+<p><strong>《真善美》（The Sound of Music, 1965）vs 現實</strong></p>
+<ul>
+<li>電影改編自 von Trapp 家族的真實故事，但經過大量好萊塢美化。</li>
+<li><strong>在奧地利本土，這部片從來不受重視</strong>——多數奧地利人沒完整看過，甚至認為是 kitsch（廉價媚俗）。</li>
+<li>然而每年約 <strong>300,000 名遊客</strong>（是薩爾茲堡人口 16 萬的兩倍）專為《真善美》來訪，70% 的美國觀光客表示這部片是他們來薩爾茲堡的主要原因。</li>
+<li>薩爾茲堡旅遊局坦言：「這是電影史上最成功的場景置入。」</li>
+<li>景點包括：Mirabell 花園（“Do-Re-Mi” 階梯場景）、Leopoldskron 宮（von Trapp 家外景）、Hellbrunn 宮（玻璃亭）。</li>
+</ul>
+<h3 id="生態-地理阿爾卑斯鹽層與河流運輸">生態 × 地理：阿爾卑斯鹽層與河流運輸</h3>
+<ul>
+<li>薩爾茲堡所在的 Salzkammergut 地區擁有中歐最豐富的鹽礦沉積層，形成於 2.5 億年前的三疊紀時期，當時此處是一片淺海。</li>
+<li>鹽層因造山運動被抬升至接近地表，使凱爾特人得以用簡單工具開採。</li>
+<li><strong>Salzach 河</strong>（字面意思就是「鹽河」）是鹽運輸的生命線。鹽從 Hallein 順流而下進入因河（Inn）與多瑙河系統，通達整個中歐。</li>
+<li>Mönchsberg 與 Festungsberg 是石灰岩山丘，包夾著狹窄的河谷平原，限制城市的空間卻賦予了極佳的防禦條件。</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">三個「哇」細節</div>
+<div class="callout-content"><ol>
+<li><strong>World’s first tourist mine</strong>：Hallein 鹽礦 1607 年就開放參觀，比現代旅遊業早了三百多年。</li>
+<li><strong>莫札特被踢出門</strong>：人類史上最偉大的作曲家之一，是因為被主教管家「踢屁股」才離開故鄉、成為自由作曲家的。</li>
+<li><strong>薩爾茲堡年均 300 萬旅客，其中 30 萬專為《真善美》</strong>——而奧地利人自己幾乎不看這部片。</li>
+</ol>
+</div>
+</div>
+<hr>
+<h2 id="兩城對照從地理到權力的兩條路">兩城對照：從地理到權力的兩條路</h2>
+<table>
+<thead>
+<tr>
+<th>面向</th>
+<th>庫倫洛夫</th>
+<th>薩爾茲堡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然條件</td>
+<td>伏爾塔瓦河 S 彎，天然半島</td>
+<td>Salzach 河谷，兩山夾峙</td>
+</tr>
+<tr>
+<td>主導力量</td>
+<td>Rožmberk 世襲貴族</td>
+<td>采邑主教（神權領袖）</td>
+</tr>
+<tr>
+<td>經濟基礎</td>
+<td>鯉魚養殖（魚塘系統）</td>
+<td>鹽礦開採（白金的壟斷）</td>
+</tr>
+<tr>
+<td>城市規劃</td>
+<td>順應地形的中世紀有機生長</td>
+<td>統治者意志的巴洛克強勢改造</td>
+</tr>
+<tr>
+<td>保存狀況</td>
+<td>二戰未被轟炸，中世紀格局完整</td>
+<td>巴洛克格局完整，但歷經戰火改變</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="參考來源">參考來源</h2>
+<ul>
+<li>UNESCO: <a href="https://whc.unesco.org/en/list/617/">Historic Centre of Český Krumlov</a></li>
+<li>VisitCzechia: <a href="https://www.visitczechia.com/zh-tw/things-to-do/places/nature/rivers-and-lakes/c-trebon-pond-system">特熱邦魚塘系統</a></li>
+<li>Salzwelten: <a href="https://www.salzwelten.at/en/blog/salzburg-saltmine">History of the Salzburg Salt Mine</a></li>
+<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Prince-Archbishopric_of_Salzburg">Prince-Archbishopric of Salzburg</a></li>
+<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Wolf_Dietrich_von_Raitenau">Wolf Dietrich von Raitenau</a></li>
+<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart#Early_Vienna_years">Mozart’s dismissal</a></li>
+<li>LA Times: <a href="https://www.latimes.com/travel/la-tr-salzburg-20180708-story.html">Sound of Music tourism in Salzburg</a></li>
+<li>NPR: <a href="https://www.npr.org/2024/08/07/nx-s1-5034058/the-sound-of-music-salzburg-60th-anniversary-tourism">‘Sound of Music’ 60th anniversary and Salzburg overtourism</a></li>
+<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Jakub_Kr%C4%8D%C3%ADn">Jakub Krčín</a></li>
+<li>Time: <a href="https://time.com/3957460/a-brief-history-of-salt/">A Brief History of Salt</a></li>
+</ul>
+<hr>
+<div class="callout callout-note">
+<div class="callout-title">相關筆記</div>
+<div class="callout-content"><p>上一站：<a href="#" onclick="showDay(2);return false">Day2-溫泉與地緣政治</a> | 下一站：<a href="#" onclick="showDay(4);return false">Day4-哈布斯堡帝國心臟：維也納</a></p>
+</div>
+</div>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(2);return false">← Day2</a>
+      <a href="#" class="pagination-link" onclick="showDay(4);return false">Day4 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day4-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(3);return false">← Day3</a>
+      <a href="#" class="next-link" onclick="showDay(5);return false">Day5 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 4</div>
+    <h1>Day4-冰河湖與鹽礦文明：國王湖與哈爾施塔特</h1>
+    <div class="tag-list"><span class="tag">奧捷旅行</span><span class="tag">地理</span><span class="tag">考古學</span><span class="tag">冰河</span><span class="tag">鹽礦</span><span class="tag">UNESCO</span><span class="tag">國王湖</span><span class="tag">哈爾施塔特</span></div>
+  </header>
+  <blockquote>
+<p>一個冰河雕刻的峽谷湖，搭配世界最古老的工業文明——國王湖（Königssee）與哈爾施塔特（Hallstatt）分別代表了阿爾卑斯北麓自然力量的鬼斧神工，以及人類從新石器時代就開始運用地下資源的七千年智慧。</p>
+</blockquote>
+<hr>
+<h2 id="時間線">時間線</h2>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~20,000 BCE</td>
+<td>末次冰期（Würm）最高峰，冰河覆蓋阿爾卑斯山北麓</td>
+</tr>
+<tr>
+<td>~10,000 BCE</td>
+<td>冰河退卻，國王湖盆地形成</td>
+</tr>
+<tr>
+<td>~5,000 BCE</td>
+<td>Hallstatt 高原（Dammwiese）出現最早鹽礦活動——鹿角鋤頭證實</td>
+</tr>
+<tr>
+<td>~1,344 BCE</td>
+<td>歐洲最古老木梯在 Hallstatt 鹽礦中使用</td>
+</tr>
+<tr>
+<td>800–450 BCE</td>
+<td>Hallstatt 文化全盛期（歐洲鐵器時代早期）</td>
+</tr>
+<tr>
+<td>450 BCE 起</td>
+<td>過渡至 La Tène 文化（晚期鐵器時代／凱爾特）</td>
+</tr>
+<tr>
+<td>1134</td>
+<td>聖巴多羅買教堂（St. Bartholomä）奠基</td>
+</tr>
+<tr>
+<td>1595</td>
+<td>世界上最古老鹽水管線（Hallstatt brine pipeline）啟用</td>
+</tr>
+<tr>
+<td>1697</td>
+<td>聖巴多羅買教堂改建為今日巴洛克樣貌</td>
+</tr>
+<tr>
+<td>1720</td>
+<td>Hallstatt 人骨屋開始彩繪頭骨傳統</td>
+</tr>
+<tr>
+<td>1846–1899</td>
+<td>考古學家 Ramsauer 在 Hallstatt 高原發掘超過 2,000 座墓葬</td>
+</tr>
+<tr>
+<td>1909</td>
+<td>國王湖全面禁用燃油船——改為電動船至今</td>
+</tr>
+<tr>
+<td>1937–1938</td>
+<td>Martin Bormann 在貝希特斯加登建造 Kehlsteinhaus（鷹巢）</td>
+</tr>
+<tr>
+<td>1939.4.20</td>
+<td>鷹巢落成，作為希特勒 50 歲生日禮物</td>
+</tr>
+<tr>
+<td>1978.8.1</td>
+<td>貝希特斯加登國家公園成立</td>
+</tr>
+<tr>
+<td>1995</td>
+<td>最後一個彩繪頭骨入 Hallstatt 人骨屋</td>
+</tr>
+<tr>
+<td>1997</td>
+<td>Hallstatt-Dachstein/Salzkammergut 列入 UNESCO 世界遺產</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>中國廣東惠州複製版 Hallstatt 開幕</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="空間-城市規劃">空間 × 城市規劃</h2>
+<h3 id="國王湖冰河雕刻術">國王湖：冰河雕刻術</h3>
+<p>國王湖座落在一個<strong>侏羅紀斷層地塹</strong>（tektonischer Grabenbruch）之中，這條裂谷早在冰河期之前就已經存在。末次冰期（Würm，約 2 萬年至 1 萬年前）的國王湖冰河沿著這條裂谷向下侵蝕，將一個原本的河谷挖成<strong>U 形峽谷湖</strong>，最深處達 <strong>190 公尺</strong>（平均 98.1 公尺）——使它成為德國第三深的湖泊。冰河厚度在高峰期估計高達 <strong>900 公尺</strong>，證據來自 Watzmann 山腳下 Kühroint 台地的側堆石（Seitenmoränen）。冰河消退後，冰磧石堵塞河谷，形成今天全長 <strong>7.7 公里</strong>（南北向）的狹長湖泊，最寬處僅 1.7 公里。</p>
+<p><strong>Watzmann 山</strong>（2,713 公尺）矗立湖西，是德國境內第二高峰（僅次於 Zugspitze，但 Watzmann 完全在德國境內）。它的東壁以近乎垂直的落差直插入湖，營造出峽灣般的視覺效果。</p>
+<p>湖水呈現獨特的<strong>翡翠綠色</strong>，科學原因有三：一、溶解的 <strong>Dachstein 石灰岩</strong>（Dachsteinkalk）懸浮微粒散射光線；二、有機物含量極低（湖水可達生飲標準）；三、深度造成的瑞利散射（Rayleigh scattering）效應。這是阿爾卑斯山區湖水代表性的光學特徵。</p>
+<h3 id="哈爾施塔特陡坡上的生存智慧">哈爾施塔特：陡坡上的生存智慧</h3>
+<p>哈爾施塔特小鎮沿著哈爾施塔特湖（Hallstätter See）西岸狹窄的岸坡層層疊疊而上。這不是美學選擇——而是<strong>土地極度稀缺</strong>下的必然結果。小鎮位於 Dachstein 山塊（海拔 2,995 公尺）山腳與湖面之間，可建築的平地幾乎不存在。民居採<strong>木造骨架（Fachwerk）</strong>，屋頂陡峭（利於排雪），沿著等高線橫向發展，形成階梯式密集聚落。</p>
+<p>直到 19 世紀末，唯一進出方式仍是湖上船運。今天連接哈爾施塔特的公路和鐵路隧道都是在山壁上硬鑿出來的。</p>
+<hr>
+<h2 id="人-權力">人 × 權力</h2>
+<h3 id="鷹巢的權力象徵">鷹巢的權力象徵</h3>
+<p>貝希特斯加登在 20 世紀經歷了最黑暗的權力篇章。1923 年希特勒首次到訪 Obersalzberg，1928 年租下 Haus Wachenfeld，1933 年納粹上台後買下並擴建為 <strong>Berghof</strong>。納粹黨秘書長 <strong>Martin Bormann</strong> 主導了整個 Obersalzberg 的改造：驅逐原居民、興建 SS 軍營、地下掩體，並在 <strong>1,834 公尺</strong>的 Kehlstein 山頂建造 <strong>Kehlsteinhaus（鷹巢）</strong>。</p>
+<p>建造成本達 <strong>3000 萬帝國馬克</strong>（約合今日 2.47 億美元），耗時 13 個月，12 名工人死亡。法國大使 André François-Poncet 在 1938 年 10 月 18 日到訪後稱之為「Eagle’s Nest」。希特勒對鷹巢極少使用（僅約 14 次），因他害怕電梯遭雷擊。</p>
+<p>1945 年 4 月 25 日英軍轟炸 Obersalzberg，Berghof 等建築嚴重損毀，但鷹巢未被命中——太小，目標不明顯。1952 年，為了避免成為納粹聖地，Berghof 等 50 多棟建築被爆破拆除。鷹巢因觀光潛力幸存，1960 年起由公益信託管理，今日作為餐廳和觀景台使用。1999 年開幕的 <strong>Dokumentationszentrum Obersalzberg</strong> 博物館負責教育這段歷史。</p>
+<h3 id="hallstatt-的文明命名者">Hallstatt 的文明命名者</h3>
+<p>1846 年，礦山督察 <strong>Johann Georg Ramsauer</strong> 在 Hallstatt 高原發現遠古墓葬群，隨後數十年間發掘出超過 <strong>2,000 座墓葬</strong>。這些墓葬中出土了大量青銅器、鐵器、來自地中海的奢侈品（如非洲象牙製的劍柄、希臘酒碗），證明 Hallstatt 在公元前 8–6 世紀是歐洲最富裕的貿易中心之一。正因這些發現，考古學界以 Hallstatt 命名整個歐洲鐵器時代早期文化。</p>
+<hr>
+<h2 id="錢-經濟">錢 × 經濟</h2>
+<h3 id="鹽-白金的七千年">鹽 = 白金的七千年</h3>
+<p>Hallstatt 的核心經濟引擎只有一個字：<strong>鹽</strong>（Salz）。</p>
+<p>鹽在史前時代是極其珍貴的資源——它是肉類保存的必要條件，相當於今日的石油。Hallstatt 的鹽礦從 <strong>約 5000 BCE</strong> 的新石器時代就已開始開採，是世界持續使用最久的鹽礦。關鍵證據包括：1838 年在鹽礦深處發現的 <strong>鹿角鋤頭</strong>（經碳十四定年確認約 7,000 年前）、2002 年發現的 <strong>歐洲最古老木梯</strong>（約 1344 BCE，8 公尺長，保存完好到可以拆解重組）。</p>
+<p>Hallstatt 在鐵器時代全盛期每天產鹽約 <strong>一噸</strong>，供應「半個歐洲」。鹽礦工人使用青銅鑿（考古學家在泥炭層中發現高濃度的錫 Sn，指向大規模青銅鑄造活動）、皮手套、粗繩索等工具——這些都在鹽礦獨特的防腐環境中保存至今。甚至發現了 <strong>2,700 年前的糞便</strong>，從中檢出世界上最古老的藍紋乳酪。</p>
+<p>1595 年建造的鹽水管線（brine pipeline）從 Hallstatt 通往 Ebensee，是世界上最古老的工業管線。</p>
+<h3 id="國王湖的保護經濟">國王湖的保護經濟</h3>
+<p>國王湖的經濟模式與 Hallstatt 完全相反——保護而非開採。1909 年全面禁用燃油引擎（改用電動船），1978 年設立國家公園（210 km²），1990 年獲 UNESCO 認定為生物圈保護區。今日國王湖每年吸引約 150 萬訪客，主要經濟收入來自生態旅遊。</p>
+<hr>
+<h2 id="文化">文化</h2>
+<h3 id="回音喇叭echoblazen">回音喇叭（Echoblazen）</h3>
+<p>國王湖船夫在回音牆（Echowand）前吹奏喇叭的傳統，源自 19 世紀浪漫主義時代的旅遊文化。早期船伕用音樂來與對岸獵人溝通，後來轉變為遊湖儀式。從前曾使用火炮產生回音（最多七次），1930 年代因安全考量改為短號（Flügelhorn）和喇叭。今日由船長志願演奏，聽眾可捐約 €0.50 小費。</p>
+<h3 id="人骨屋beinhaus">人骨屋（Beinhaus）</h3>
+<p>哈爾施塔特的<strong>人骨屋</strong>（位於 12 世紀的聖米迦勒禮拜堂 St. Michael’s Chapel 內）存放約 <strong>1,200 個頭骨</strong>，其中約 610 個有彩繪——這是歐洲最大的彩繪頭骨收藏。原因極為務實：墓地太小，埋葬 10–15 年後必須挖出，將骨頭移至人骨屋。1720 年起，家屬開始在頭骨上繪畫：</p>
+<ul>
+<li><strong>女性頭骨</strong>：花卉、玫瑰花環</li>
+<li><strong>男性頭骨</strong>：常春藤、橡樹葉</li>
+<li><strong>象徵意涵</strong>：橡樹＝榮耀、月桂＝勝利、常春藤＝生命、玫瑰＝愛</li>
+</ul>
+<p>最後入館的是 1995 年——一位 1983 年去世的女性，她的遺願就是進入人骨屋（她戴著金牙的頭骨今天放在十字架旁）。</p>
+<h3 id="hallstatt-vs-la-tne-文化對比表">Hallstatt vs La Tène 文化對比表</h3>
+<table>
+<thead>
+<tr>
+<th>面向</th>
+<th>Hallstatt 文化（早期鐵器時代）</th>
+<th>La Tène 文化（晚期鐵器時代／凱爾特）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>年代</strong></td>
+<td>800–450 BCE（HaC, HaD）</td>
+<td>450 BCE – 約 1 BCE</td>
+</tr>
+<tr>
+<td><strong>命名來源</strong></td>
+<td>奧地利哈爾施塔特墓葬群</td>
+<td>瑞士納沙泰爾湖 La Tène 遺址</td>
+</tr>
+<tr>
+<td><strong>地理核心</strong></td>
+<td>奧地利、德國南部、捷克西部</td>
+<td>法國、瑞士、德國、不列顛群島、東歐</td>
+</tr>
+<tr>
+<td><strong>冶金技術</strong></td>
+<td>青銅為主，鐵器剛出現；幾何風格裝飾</td>
+<td>鐵器成熟；著名螺旋紋、曲線動物紋凱爾特藝術</td>
+</tr>
+<tr>
+<td><strong>社會結構</strong></td>
+<td>高度階層化——大型 tumulus（塚墳）隨葬眾多奢侈品（如 Vix Krater）顯示強勢酋長</td>
+<td>較多部落共同體，精英墓葬仍存在但較不浮誇</td>
+</tr>
+<tr>
+<td><strong>經濟基礎</strong></td>
+<td>鹽礦開採＋南北貿易路線（阿爾卑斯→地中海）</td>
+<td>區域貿易網絡擴大，鹽依賴降低</td>
+</tr>
+<tr>
+<td><strong>墓葬形式</strong></td>
+<td>火葬（早期 Urnfield）與土葬並存；大塚</td>
+<td>土葬為主；隨葬品減少但兵器裝飾更講究</td>
+</tr>
+<tr>
+<td><strong>地中海影響</strong></td>
+<td>來自伊特魯利亞、希臘的奢侈品（酒器、象牙）</td>
+<td>持續地中海影響，但發展出獨立藝術語言</td>
+</tr>
+<tr>
+<td><strong>終結</strong></td>
+<td>約 450 BCE 因鹽資源枯竭＋貿易路線轉移而衰落</td>
+<td>被羅馬征服取代（各地時間不同，最晚到 1 BCE）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="生態-地理">生態 × 地理</h2>
+<h3 id="dachstein-石灰岩的地質角色">Dachstein 石灰岩的地質角色</h3>
+<p>國王湖和哈爾施塔特所在的山脈核心地層都是 <strong>Dachstein 石灰岩</strong>（Dachsteinkalk），形成於三疊紀晚期（約 2.3 億年前）的淺海沉積。這種岩石非常堅硬，抵抗冰河侵蝕的能力強於周圍較軟的岩層——正是這個原因，國王湖冰河才得以挖出深達 190 公尺的峽谷湖，而 Wimbachtal（Watzmann 西側）因為岩性較軟已被侵蝕成寬谷。</p>
+<p>湖水呈翡翠綠的光學原理：Dachstein 石灰岩在水中形成極細微的懸浮碳酸鈣微粒，加上超低有機物濃度，使光線在穿透時優先散射藍綠色波段（瑞利散射）。</p>
+<h3 id="冰河作用對比">冰河作用對比</h3>
+<p>國王湖是<strong>冰蝕湖</strong>（glacial trough lake / fjord lake），而 Hallstatt 湖則是冰河退卻後冰磧堵塞形成的<strong>冰磧湖</strong>。兩者都刻印著末次冰期的力量——但文字不同。</p>
+<h3 id="北半球最北冰川">北半球最北冰川</h3>
+<p>國王湖附近的 <strong>Blaueis Glacier</strong>（藍冰冰川）是阿爾卑斯山最北端的冰川，名稱來自其在陽光下泛出的藍色螢光。它也是阿爾卑斯冰河退卻的氣候指標——自 19 世紀中葉以來已大幅萎縮。</p>
+<hr>
+<h2 id="今日看點對照">今日看點對照</h2>
+<h3 id="你今天會看到國王湖的電動船">你今天會看到——國王湖的電動船</h3>
+<p>當你從 Schönau 碼頭登船，搭乘的是從 1909 年開始強制使用的<strong>電動船</strong>。這些木殼船是全世界最早的環保湖泊交通政策之一。船會在回音牆前停留，船長拿出短號吹奏——這不是觀光噱頭，而是源自 19 世紀船夫與獵人溝通的真實生存技能，後來被浪漫主義時代收編為文化遺產。</p>
+<h3 id="你今天會看到聖巴多羅買教堂的紅色洋蔥圓頂">你今天會看到——聖巴多羅買教堂的紅色洋蔥圓頂</h3>
+<p>這座教堂的紅色圓頂不是「可愛」而已：它採用的是巴伐利亞—奧地利地區常見的 <strong>Zwiebelturm（洋蔥塔）</strong> 形式，兩個圓頂一大一小，平面布局仿薩爾斯堡大教堂的三葉草式半圓室（Drei-Konchen-Chor）。教堂 1134 年由 Berchtesgaden 修道院院長 Eberwin 建立，作為朝聖地和皇家狩獵小屋。隔壁的狩獵小屋現為餐廳，從前是 Wittelsbach 王室的狩獵行館。</p>
+<h3 id="你今天會看到哈爾施塔特的人骨屋">你今天會看到——哈爾施塔特的人骨屋</h3>
+<p>走進聖米迦勒禮拜堂的地下室，你會看到數百個整齊排列的<strong>彩繪頭骨</strong>——這是世界少數保留至今的二次葬傳統。女性頭骨上繪有玫瑰花環，男性頭骨上是常春藤葉片。1995 年入館的最後一個頭骨是一位女性，她的金牙依然閃亮。</p>
+<h3 id="你今天會看到纜車上鹽礦">你今天會看到——纜車上鹽礦</h3>
+<p>從哈爾施塔特搭乘纜車上到 Salzberg 高原，這段垂直爬升不僅是為了抵達鹽礦入口——你正在重複 <strong>7,000 年前礦工走的路</strong>。當年礦工住在高原（不是湖畔），今天的觀景台 Rudolfsturm（魯道夫塔，建於 13 世紀）可以俯瞰整個湖區與 Dachstein 冰川。礦坑展示歐洲最古老木梯、銅鑿、皮手套，以及那把 7,000 年前的鹿角鋤頭。</p>
+<h3 id="關於中國複製品的小知識">關於中國複製品的小知識</h3>
+<p>2012 年，中國惠州 <strong>五礦·哈施塔特</strong> 複製小鎮開幕，耗資約 <strong>94 億美元</strong>（60 億人民幣）。Hallstatt 鎮長 Alexander Scheutz 親自出席開幕式並簽署文化交流協議。居民反應兩極：有人視為商業機會，有人覺得文化尊嚴被侵犯。這起事件引發了全球對「世界遺產文化挪用」的廣泛討論。</p>
+<hr>
+<h2 id="哇原來是這樣">哇，原來是這樣</h2>
+<ol>
+<li>
+<p><strong>Hallstatt 鹽礦的糞便考古</strong>：考古學家在 2,700 年前的礦工糞便中，發現了世界上最古老的藍紋乳酪證據——鹽礦的防腐環境不僅保存了工具和木梯，還完整保留了史前礦工的飲食內容。</p>
+</li>
+<li>
+<p><strong>國王湖回音從炮聲到喇叭聲</strong>：最早的「回音表演」是船夫用火炮在峽谷中轟擊，聲音在岩壁間反彈最多七次。1930 年代因為攜帶火藥的安全疑慮，改用短號和喇叭——但現代船夫的吹奏技巧同樣能製造出彷彿七個樂手合奏的聽覺錯覺。</p>
+</li>
+<li>
+<p><strong>Hallstatt 文化的命名是「鹽」來的</strong>：Hallstatt 這個地名的字根來自凱爾特語的「鹽」（<em>hal-</em>），意思就是「產鹽的聚落」。正因為這個小鎮的墓葬群定義了整個歐洲鐵器時代早期，考古學家才以「Hallstatt」來命名一個橫跨半個歐洲的文化時期。</p>
+</li>
+</ol>
+<hr>
+<h2 id="來源連結">來源連結</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/K%C3%B6nigssee">Königssee – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/St._Bartholomew%27s_Church,_Berchtesgaden">St. Bartholomew’s Church – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Berchtesgaden_National_Park">Berchtesgaden National Park – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Kehlsteinhaus">Kehlsteinhaus – Wikipedia</a></li>
+<li><a href="https://www.salzwelten.at/en/blog/hallstatt-7,000-years-of-salt-history">Hallstatt 7000 Years of Salt History – Salzwelten</a></li>
+<li><a href="https://www.worldhistory.org/Hallstatt_Culture/">Hallstatt culture – World History Encyclopedia</a></li>
+<li><a href="https://www.hallstatt.net/about-hallstatt/sehenswertes-en-US/catholic-church-of-hallstatt/bone-house-of-hallstatt/">Hallstatt Charnel House – Hallstatt.net</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hallstatt_(China)">Hallstatt (China) – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/La_T%C3%A8ne_culture">La Tène culture – Wikipedia</a></li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(3);return false">← Day3</a>
+      <a href="#" class="pagination-link" onclick="showDay(5);return false">Day5 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day5-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(4);return false">← Day4</a>
+      <a href="#" class="next-link" onclick="showDay(6);return false">Day6 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 5</div>
+    <h1>Day5 — 哈布斯堡帝都——維也納</h1>
+    <div class="tag-list"><span class="tag">維也納</span><span class="tag">哈布斯堡</span><span class="tag">奧地利</span><span class="tag">咖啡館</span><span class="tag">環城大道</span><span class="tag">美泉宮</span></div>
+  </header>
+  <blockquote>
+<p>維也納不是一座城市，它是一部濃縮的歐洲史——從中世紀邊境堡壘到五百萬人帝國的首都，再到六百萬人共和國的「過大腦袋」，每一層牆皮都寫著一個時代的權力劇本。</p>
+</blockquote>
+<h1 id="時間線">時間線</h1>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前 1 世紀</td>
+<td>羅馬軍營 Vindobona 建立，維也納的起點</td>
+</tr>
+<tr>
+<td>1137</td>
+<td>聖史蒂芬大教堂動工，城市宗教中心誕生</td>
+</tr>
+<tr>
+<td>1278</td>
+<td>哈布斯堡取得奧地利，開啟近 640 年統治</td>
+</tr>
+<tr>
+<td>1529</td>
+<td>第一次奧斯曼圍城，城牆加固</td>
+</tr>
+<tr>
+<td><strong>1683</strong></td>
+<td><strong>第二次維也納之圍——鄂圖曼帝國敗退，咖啡豆留下的傳奇起點</strong></td>
+</tr>
+<tr>
+<td>1740-1780</td>
+<td>瑪麗亞·特蕾莎（Maria Theresa）統治，美泉宮擴建為帝國夏季行宮</td>
+</tr>
+<tr>
+<td><strong>1857</strong></td>
+<td><strong>法蘭茲·約瑟夫下令拆除城牆，環城大道（Ringstrasse）誕生</strong></td>
+</tr>
+<tr>
+<td>1873</td>
+<td>第一條阿爾卑斯山泉水管線完工，維也納世界博覽會</td>
+</tr>
+<tr>
+<td>1918</td>
+<td>帝國解體，5000 萬人首都→600 萬人共和國首都，人口從 220 萬驟降至 180 萬</td>
+</tr>
+<tr>
+<td>1934</td>
+<td>「紅色維也納」社民住宅政策成果——卡爾·馬克思大院成內戰戰場</td>
+</tr>
+<tr>
+<td>1945</td>
+<td>聖史蒂芬教堂屋頂焚毀，230,000 片釉面瓷磚的重建象徵</td>
+</tr>
+<tr>
+<td>1955</td>
+<td>奧地利永久中立，維也納成為冷戰間諜之都</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>維也納咖啡館文化列入 UNESCO 非物質文化遺產</td>
+</tr>
+</tbody>
+</table>
+<h1 id="空間-城市規劃">空間 × 城市規劃</h1>
+<p>維也納的城市空間是一層層權力疊加的結果。</p>
+<p><strong>羅馬起點</strong>：內城（Innere Stadt）的街道格局依然保留 Romanesque 的不規則輪廓——Vindobona 軍營的遺址就在今天霍夫堡下方。</p>
+<p><strong>城牆→環城大道</strong>：這是維也納城市史上最關鍵的一次空間革命。1857 年 12 月 20 日，法蘭茲·約瑟夫一世在《Wiener Zeitung》發布「Es ist Mein Wille」（這是我的意志），下令拆除 500 公尺寬的軍事禁建區（Glacis）和中世紀城牆。5.3 公里長、57 公尺寬的 Ringstrasse 於 1865 年 5 月 1 日部分通車，耗時超過 50 年才全線完工（1913 年）。</p>
+<p>這條大道的設計本身就是一部權力宣言：沿線依次排列歌劇院（Staatsoper）、國會（Parlament）、市政廳（Rathaus）、大學、城堡劇院（Burgtheater）、自然史與藝術史博物館——每一棟都是「歷史主義」（Historicism）風格的建築，各自挪用文藝復興、哥德式、巴洛克等不同歷史語彙，表達不同的權力合法性論述。歌劇院仿文藝復興、市政廳採新哥德、國會則用希臘古典——這不是單純的美學選擇，而是 19 世紀自由主義菁英對帝國未來的想像藍圖。</p>
+<div class="callout callout-note">
+<div class="callout-title">城市規劃的暗面</div>
+<div class="callout-content"><p>環城大道的磚塊主要由波希米亞和摩拉維亞移民——所謂的「Ziegelbehm」（磚頭波希米亞人）——在近乎奴隸條件下燒製。這條華麗大道的背面是帝國境內勞動剝削的縮影。</p>
+</div>
+</div>
+<p><strong>環城大道的融資模式也值得注意</strong>：拆除城牆後釋出約 240 萬平方公尺土地，其中未指定為公共用途的部分出售給私人，總收入達 6,300 萬 Gulden；買家若在一年內動工、四年內完工，可享 30 年免稅。這套機制讓環城大道沿線迅速長出大量貴族與資產階級宮殿（Ringstraßenpalais），如埃普斯坦宮（Palais Epstein）、艾普魯西宮（Palais Ephrussi，即《琥珀眼睛的兔子》故事背景）。</p>
+<p><strong>「紅色維也納」的社會住宅革命</strong>：1920-30 年代，社民黨政府在全城興建 348 處 Gemeindebau（市政住宅），共約 61,000 戶。最經典的卡爾·馬克思大院（Karl-Marx-Hof，1927-1930 年，建築師 Karl Ehn）長達 1.1 公里，橫跨四個電車站，至今仍是世界最長的連續住宅建築之一——但僅 18.5% 土地被建築覆蓋，其餘全數規劃為庭院綠地、遊樂場和公共設施。</p>
+<h1 id="人-權力">人 × 權力</h1>
+<p><strong>哈布斯堡婚姻帝國</strong>：Maximilian I（1459-1519）將婚姻外交發展為系統性國策。1477 年他本人娶勃艮地女公爵瑪麗（Mary of Burgundy），獲得歐洲最富庶的領地之一。接著安排兒子 Philip the Fair 娶西班牙 Joanna the Mad——這一樁婚姻讓哈布斯堡獲得了西班牙本土、那不勒斯、西西里、撒丁尼亞，以及整個美洲殖民地。1515 年維也納王子日（Fürstentag），Maximilian 安排雙重聯姻：波希米亞與匈牙利國王 Vladislaus II 之子 Ludwig 娶 Maximilian 孫女 Maria；Vladislaus 之女 Anna 嫁 Maximilian 之孫 Ferdinand——後者以此在 1526 年 Mohács 戰役後繼承了波希米亞與匈牙利王冠。</p>
+<p>拉丁格言「Bella gerant alii, tu felix Austria nube」（讓別人去打仗吧，幸福的奧地利，你只管聯姻）最早被認為出自匈牙利國王 Matthias Corvinus 或人文主義者 Ulrich von Hutten，但首次被文字記錄是在 1654 年——比那些締造帝國的婚姻晚了超過 150 年。從 1680 年起，這句座右銘在哈布斯堡婚禮上被朗讀，作為和平統治的宣傳。但實際上，每一樁婚姻背後都有戰爭——對勃艮地的繼承戰爭打了 15 年，西班牙繼承更充滿權力博弈。</p>
+<div class="callout callout-tip">
+<div class="callout-title">哇，原來是這樣 1</div>
+<div class="callout-content"><p>瑪麗亞·特蕾莎的父親查理六世（Charles VI）1713 年頒布《國事詔書》（Pragmatic Sanction），花了一輩子讓歐洲各國承認他的女兒可以繼承王位。他死後不到三個月，普魯士腓特烈大帝就入侵西里西亞——這份詔書在紙上保證了她的繼承權，但在戰場上完全不值錢。</p>
+</div>
+</div>
+<p><strong>西西（Sisi）——逃離金色牢籠的女人</strong>：16 歲嫁入霍夫堡的巴伐利亞女公爵 Elisabeth（1837-1898），從此活在西班牙宮廷禮儀（Spanisches Hofzeremoniell）的窒息中。霍夫堡的 2,600 間房、19 個庭院對她來說不是權力象徵，而是金色牢籠。她的體重終生維持在 45-50 公斤（身高 172 公分），每天稱重三次，腰圍僅 51 公分。她在房間安裝體操吊環和高槓——在 19 世紀宮廷看來不可想像的裝置。1898 年在日內瓦被刺殺時，她的手提箱裡還裝著個人體重秤。</p>
+<p><strong>瑪麗亞·特蕾莎（1717-1780）</strong>：16 個孩子的母親、1740 年在最危急的時刻繼位、在位 40 年將哈布斯堡君主國從解體邊緣拉回歐洲強權。她把美泉宮從獵舍改建為帝國夏季行宮，在 1740 年代起進行大規模擴建——為了在有限預算和時間內完成，她允許建築師 Pacassi 降低天花板高度、插入夾層，創造出 1,441 間房中的大部分。</p>
+<h1 id="錢-經濟">錢 × 經濟</h1>
+<p><strong>維也納靠什麼活</strong>？</p>
+<ul>
+<li>帝國的行政與軍事中樞（1918 年前）：作為 5,000 萬人的首都，官僚體系、軍隊指揮、外交使節團是最大就業來源</li>
+<li>世界博覽會 1873：全球經濟蕭條前的最後狂歡，暴露了維也納經濟對帝國機器的過度依賴</li>
+<li>冷戰緩衝區地位：1955 年中立條約後，維也納成為聯合國、OPEC、IAEA 等國際組織總部所在地——把政治中立轉化為經濟租金</li>
+<li>觀光：今日年遊客過夜數超過 1,700 萬，文化旅遊是最大 GDP 貢獻產業之一</li>
+<li>維也納是奧地利最富的邦，人均 GDP 約 €53,000（2023），但財富不均也在擴大</li>
+</ul>
+<p><strong>社會住宅經濟</strong>：今天維也納約 <strong>60% 人口住在受補貼的社會住宅中</strong>（220,000 戶市有 + 200,000 戶補貼合作住宅），平均租金僅 €6.67/平方公尺，不到倫敦或巴黎的三分之一。這個體系源自 1920 年代「紅色維也納」的住房稅（由財政委員 Hugo Breitner 設計，向富裕階層徵收），至今仍是全球最成功的去商品化住房政策之一。</p>
+<h1 id="文化">文化</h1>
+<p><strong>維也納咖啡館文化 vs 巴黎咖啡館</strong>：兩者最根本的差異在於「空間的指向」。巴黎咖啡館面向街道——座位朝外（terrasse），是社交展示的舞台、公共空間的延伸。維也納咖啡館面向內部——大理石桌、Thonet 椅、報紙架、包廂（Loge），是「客廳的延伸」，一個可以獨處的公共空間。</p>
+<p>維也納咖啡館不只是一間店，它是 UNESCO 2011 年認定的非物質文化遺產：「在這裡，時間和空間被消費，但帳單上只有咖啡。」這個定義精準捕捉了它的本質——你付的不是飲料費，而是坐一整天的權利。</p>
+<table>
+<thead>
+<tr>
+<th>面向街道—巴黎</th>
+<th>面向內在—維也納</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>座位朝外，觀察街景</td>
+<td>座位朝內，面對鏡子或包廂</td>
+</tr>
+<tr>
+<td>快速消費為主</td>
+<td>可坐數小時不續杯</td>
+</tr>
+<tr>
+<td>社交與展示</td>
+<td>閱讀、書寫、沉思</td>
+</tr>
+<tr>
+<td>侍者風格平等</td>
+<td>侍者（Herr Ober）威嚴專業</td>
+</tr>
+<tr>
+<td>一杯咖啡 + 可頌</td>
+<td>一杯咖啡 + 一杯水（必備）</td>
+</tr>
+</tbody>
+</table>
+<p>Stefan Zweig 在《昨日世界》中寫道：「咖啡館實際上是一種民主的俱樂部，任何人都可以用一杯廉價咖啡的代價坐上好幾小時，聊天、寫作、打牌、收信，尤其是閱讀無限量供應的報紙和期刊。」Zweig 認為維也納的國際視野很大程度來自咖啡館提供的各國報紙——這在 19 世紀末是獨一無二的資訊民主化設施。</p>
+<p><strong>1683 年圍城與咖啡的進入</strong>：傳說波蘭裔情報員 Georg Franz Kolschitzky 穿越鄂圖曼防線送出求援訊息，圍城解除後獲贈鄂圖曼軍隊留下的咖啡豆，在 Schlossergassl 開了第一家咖啡館「Hof zur Blauen Flasche」。但現代研究（Karl Teply, 1980）證明這個故事是 1783 年由牧師 Gottfried Uhlich 發明的——實際上第一家咖啡館是亞美尼亞商人 Johannes Theodat（Diodato）在 1685 年開設。Kolschitzky 是真英雄（他確實冒險穿越鄂圖曼防線），但咖啡館創始人的身分是後人附會的。</p>
+<div class="callout callout-tip">
+<div class="callout-title">哇，原來是這樣 2</div>
+<div class="callout-content"><p>維也納咖啡館必附一杯水的傳統，源自 1873 年第一條阿爾卑斯山泉水管線完工後，咖啡館業者為了炫耀自家用的是純淨阿爾卑斯山泉水而開始的——不是為了讓你解渴，而是為了讓你看到水有多清澈。</p>
+</div>
+</div>
+<p><strong>維也納音樂</strong>：從 Strauss 父子的華爾茲、Lehár 的輕歌劇，到 Mahler 改革維也納宮廷歌劇院、Schönberg 的無調性革命——維也納在 19 世紀末到 20 世紀初是世界音樂之都，這些變革都在環城大道沿線的音樂機構中發生。</p>
+<h1 id="生態-地理">生態 × 地理</h1>
+<p>維也納是少數能同時宣稱擁有阿爾卑斯山泉水、多瑙河、維也納森林和城市葡萄園的世界級首都。</p>
+<p><strong>阿爾卑斯山泉水</strong>：1873 年完工的第一條高山泉水管線長 120 公里，完全靠重力輸水——從 Rax-Schneeberg 山區（海拔 522 公尺）到維也納 Rosenhügel 水庫（246 公尺），全程不需任何加壓泵。第二條管線（1910 年）長 180 公里，從 Styria 一路延伸。至今維也納的飲用水 100% 來自阿爾卑斯山保護區，是少數無需氯消毒的都會供水系統。</p>
+<p><strong>維也納森林（Wienerwald）</strong>：城市邊緣的森林帶，面積約 1,000 平方公里，是居民的戶外運動場。聯合國教科文組織在 2005 年將其劃為生物圈保護區（Wienerwald Biosphere Reserve）。</p>
+<p><strong>50% 綠地覆蓋率</strong>：全城約一半面積為公園、森林、農地或葡萄園。市區內有 800 座農場、約 50 萬棵行道樹。73% 居民使用大眾運輸通勤，僅 33% 開車。</p>
+<h1 id="今日看點對照">今日看點對照</h1>
+<p><strong>你今天會看到：美泉宮的黃色不是瑪麗亞·特蕾莎選的</strong></p>
+<p>絕大多數導遊會告訴你這「美泉宮黃」（Schönbrunner Gelb，又稱 Habsburgergelb）是瑪麗亞·特蕾莎的帝國美學。事實上：</p>
+<ul>
+<li>瑪麗亞·特蕾莎時期美泉宮是粉橘色（金色赭石）→ 1770 年代淺赭石色配白</li>
+<li>約瑟夫二世在 1780 年代下令所有哈布斯堡政府建築統一漆成黃色（方便識別）</li>
+<li>美泉宮現今的黃色要到 <strong>1830 年左右</strong>才出現——當時宮殿曾被漆成水泥灰，後來才被刻意刷回「瑪麗亞·特蕾莎風格」的黃色，但這其實是她死後半世紀的發明</li>
+</ul>
+<p><strong>你今天會看到：聖史蒂芬大教堂屋頂的雙頭鷹密碼</strong></p>
+<p>230,000 片釉面瓷磚拼出的雙頭鷹——象徵哈布斯堡王朝統治的普世性。1945 年 4 月 12 日，維也納被蘇聯紅軍攻入當天，民用商店起火延燒至教堂，木造屋頂結構完全焚毀。戰後重建改用 600 噸鋼骨取代木材（因複製原本的木造支撐系統成本過高），屋頂陡峭到雨水即可自行清潔、幾乎不積雪。</p>
+<p>這座教堂在戰爭末期逃過被毀的命運：Wehrmacht 上尉 Gerhard Klinkicht 違抗黨衛軍上將「Sepp」Dietrich 「發射一百發炮彈夷為平地」的命令——如果他的服從，今天維也納的天際線會完全不同。</p>
+<div class="callout callout-tip">
+<div class="callout-title">哇，原來是這樣 3</div>
+<div class="callout-content"><p>環城大道建設的資金來源，有相當一部分來自釋出軍事用地給私人開發商——被稱為「史上最大規模的土地出售」。這種以土地增值融資基礎建設的模式，比香港和新加坡早了整整一個世紀。</p>
+</div>
+</div>
+<p><strong>你今天會看到：環城大道的歌劇院</strong></p>
+<p>維也納國家歌劇院（Wiener Staatsoper）是 Ringstrasse 最早完工的公共建築之一（1869 年），開幕演出是莫札特的《唐喬望尼》，由當時的宮廷歌劇院長 Franz von Dingelstedt 主持——但維也納人非常不喜歡它的建築風格（文藝復興復興式被批評為「無聊」，歌劇院沿街面的拱廊被戲稱為「駱駝休息站」），以至於建築師 Eduard van der Nüll 在開幕後不久自殺。</p>
+<p><strong>維也納咖啡館——你的第二個客廳</strong></p>
+<p>如果團費允許自由活動時間，走進任何一家傳統咖啡館：大理石桌是給你寫明信片用的，Thonet 椅（型號 No.14/214，1859 年問世，至今是全球產量最大的椅子之一）的彎木曲線是為了讓你久坐不酸痛，報紙架上的國際報紙是 Stefan Zweig 所謂「維也納國際視野的秘密」——只需一杯 Melange（維也納版本的拿鐵）的代價。</p>
+<p><strong>維也納社會住宅——紅色的遺產</strong></p>
+<p>從市中心搭乘 U4 地鐵到 Heiligenstadt 站，就會看到卡爾·馬克思大院的全長。1.1 公里的立面、巨大的拱門穿廊、塔樓般的體塊——它是社民黨在 1927-1930 年間的標誌性建設，1934 年 2 月奧地利內戰中成為社民黨武裝人員的據點，被政府軍以砲兵轟擊三天。今天它仍是數千人的家，庭院中的社區設施（洗衣房、圖書館、診所、藥局、26 間商店）維持著「紅色維也納」的理想。</p>
+<h2 id="參考資料">參考資料</h2>
+<ul>
+<li><a href="https://www.schoenbrunn.at/en/about-schoenbrunn/the-palace/history/architectural-history-19th-century">Schönbrunn Palace – Architectural History (19th Century)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ringstrasse">Ringstrasse – Wikipedia</a></li>
+<li><a href="https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/viennese-coffee-house-culture">Viennese Coffee House Culture – UNESCO</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Empress_Elisabeth_of_Austria">Empress Elisabeth of Austria – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/St._Stephen%27s_Cathedral,_Vienna">St. Stephen’s Cathedral – Wikipedia</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Sch%C3%B6nbrunner_Gelb">Schönbrunner Gelb – Wikipedia (DE)</a></li>
+<li><a href="https://www.timetravel-vienna.at/en/the-marriage-policy-of-the-habsburgs-tu-felix-austria-nube/">The Marriage Policy of the Habsburgs – Time Travel Vienna</a></li>
+<li><a href="https://en.wikipedia.org/wiki/First_Vienna_Mountain_Spring_Pipeline">First Vienna Mountain Spring Pipeline – Wikipedia</a></li>
+<li><a href="https://www.theguardian.com/lifeandstyle/2024/jan/10/the-social-housing-secret-how-vienna-became-the-worlds-most-livable-city">Vienna Social Housing – The Guardian 2024</a></li>
+<li><a href="https://resolve.cambridge.org/core/books/abs/red-vienna-sourcebook/demography/2A61F9261165106CBB685917D94F203B">Red Vienna Sourcebook – Demography</a></li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(4);return false">← Day4</a>
+      <a href="#" class="pagination-link" onclick="showDay(6);return false">Day6 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day6-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(5);return false">← Day5</a>
+      <a href="#" class="next-link" onclick="showDay(7);return false">Day7 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 6</div>
+    <h1>Day6 — 邊境消費與貿易路線：潘朵夫 Outlet → 布拉格</h1>
+    <div class="tag-list"><span class="tag">中歐</span><span class="tag">奧地利</span><span class="tag">捷克</span><span class="tag">消費地理學</span><span class="tag">貿易史</span><span class="tag">鐵幕</span><span class="tag">潘朵夫</span><span class="tag">布拉格</span><span class="tag">Day6</span></div>
+  </header>
+  
+<blockquote>
+<p>從鐵幕邊境到購物天堂，這條 330 公里的公路濃縮了中歐兩千年的貿易史與三十年的消費革命。</p>
+</blockquote>
+<h2 id="時間線">時間線</h2>
+<table>
+<thead>
+<tr>
+<th>年代</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>約 2000 BC</td>
+<td>琥珀之路（Bernsteinstraße）已在使用，波羅的海琥珀經 Carnuntum 送至 Aquileia</td>
+</tr>
+<tr>
+<td>約 500–1500 AD</td>
+<td>鹽之路（Salzstraße）從哈勒（Halle）穿過礦山進入波希米亞</td>
+</tr>
+<tr>
+<td>18 世紀</td>
+<td>帝國郵路（Reichsstraße）系統建立，維也納—布拉格成為主幹線</td>
+</tr>
+<tr>
+<td>1939–1942</td>
+<td>捷克 D1 高速公路 Prague–Brno 段開工，後因二戰停擺</td>
+</tr>
+<tr>
+<td>1948–1989</td>
+<td>鐵幕時期：維也納—布拉格公路沿線布滿地雷帶、通電柵欄與 <a href="#" onclick="showDay(0);return false">邊防哨</a></td>
+</tr>
+<tr>
+<td>1967–1980</td>
+<td>D1 重建，布拉格—布爾諾段在 1980 年終告通車（距離最初規劃晚了 40 年）</td>
+</tr>
+<tr>
+<td>1989 年 6 月 27 日</td>
+<td>奧地利外長 Alois Mock 與匈牙利外長 Gyula Horn 在 Sopron 象徵性剪斷鐵絲網</td>
+</tr>
+<tr>
+<td>1989 年 8 月 19 日</td>
+<td>泛歐野餐（Pan-European Picnic）：超過 600 名東德人趁邊境短暫開放湧入奧地利</td>
+</tr>
+<tr>
+<td>1989 年 11 月 17 日</td>
+<td>天鵝絨革命爆發；12 月 5 日起捷方拆除奧地利邊境鐵絲網</td>
+</tr>
+<tr>
+<td>1990 年代</td>
+<td>捷克零售業國際化，Tesco 等外資超市進場；消費模式開始翻轉</td>
+</tr>
+<tr>
+<td>1998</td>
+<td>Parndorf Designer Outlet 開業，位在 A4 高速公路旁</td>
+</tr>
+<tr>
+<td>2002 年 8 月</td>
+<td>布拉格世紀大洪水，Karlín 區全淹，啟動該區都市更新</td>
+</tr>
+<tr>
+<td>2007</td>
+<td>D2 高速公路全線通車，布拉提斯拉瓦一小時可達維也納</td>
+</tr>
+<tr>
+<td>2025 年 12 月</td>
+<td>D1 高速公路全線完工，全長 376.5 公里</td>
+</tr>
+</tbody>
+</table>
+<h2 id="空間-城市規劃">空間 × 城市規劃</h2>
+<h3 id="panndorf-的選址邏輯">Panndorf 的選址邏輯</h3>
+<p>Parndorf 位於奧地利布爾根蘭邦（Burgenland），精準座落在<strong>奧地利、匈牙利、斯洛伐克三國交界</strong>。距離維也納僅 45 公里（30 分鐘），距離布拉提斯拉瓦 30 公里（20 分鐘），距離傑爾（Győr）50 分鐘。這個座標不是偶然：</p>
+<ul>
+<li><strong>稅率套利</strong>：奧地利增值稅 20%（2025 年後調降至 13% 部分品類），非歐盟居民可退稅，現場 Global Blue 櫃檯即可辦理現金退稅。以斯洛伐克人為例，Parndorf 的折扣（30–70%）加上退稅，對持非歐盟護照的觀光客來說等於再省約 15%</li>
+<li><strong>土地成本</strong>：布爾根蘭是奧地利最貧窮的邦之一，農業區土地價格遠低於維也納市區，支撐大面積開發</li>
+<li><strong>交通節點</strong>：Outlet 直接位於 A4 高速公路（維也納—布達佩斯主幹線）旁，距維也納國際機場僅 15 分鐘車程，等於同時服務：維也納居民（1.9M）、布拉提斯拉瓦居民（430K）、布達佩斯居民（1.7M）、機場中轉旅客</li>
+</ul>
+<h3 id="從鐵幕到公路">從鐵幕到公路</h3>
+<p>維也納到布拉格約 330 公里，今日走 A5/B7 或 D1/D2 大約 3–3.5 小時。但在 1989 年之前，這條路是<strong>嚴密邊境管制區</strong>——捷克斯洛伐克與奧地利邊境全長約 570 公里，由 Pohraniční Stráž（邊防軍）防守，配備瞭望塔、地雷帶、通電柵欄和自動射擊裝置。1948–1989 年間，估計超過 280 人在捷克邊境死亡。</p>
+<p>即使到 1970 年代，從維也納開車到布拉格可能需要繞道、過夜，因為邊境檢查耗時極長。D2 高速公路（布爾諾—布拉提斯拉瓦）直到 1980 年才接通三城。直到 1989 年 12 月捷方才拆除與奧地利的邊境鐵絲網。</p>
+<h3 id="karln從工業廢墟到文創特區">Karlín：從工業廢墟到文創特區</h3>
+<p>布拉格連泊飯店所在的 Florenc / Karlín 區，本身就是一堂都市地理課：</p>
+<ul>
+<li><strong>1816 年</strong>：Karlín 成為布拉格第一個規劃郊區，緊貼舊城牆東側</li>
+<li><strong>19 世紀末</strong>：轉為工業區，集中紡織廠、重型機械廠（ČKD），成為勞動階級聚居地，被稱為「布拉格的布魯克林」</li>
+<li><strong>2002 年 8 月</strong>：伏爾塔瓦河百年洪水將 Karlín 淹沒達兩週，水深超過 2.5 公尺，房屋倒塌，居民撤離，羅姆人社群被迫遷出</li>
+<li><strong>洪水之後</strong>：廢棄廠房被改建為辦公室、文創空間、設計師工作室。Carlos Bofill、Baumschlager Eberle 等國際建築師作品進駐。Forum Karlín（2014 年在一座舊 ČKD 廠房內開幕）成為布拉格重要展演場地</li>
+<li><strong>今日</strong>：Karlín 房價已追上 Vinohrady、Letná 等最受歡迎區域，從「無人想住」變成「最想入住」</li>
+</ul>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>從 Florenc 地鐵站出來，抬頭看到的那座磚造鐵路高架橋（Negrelliho viadukt）是捷克最長的鐵路橋（1840 年代建成，長 1.1 公里）。它的拱腹下如今開滿咖啡館、藝廊、快閃店——三年前這裡還是流浪漢聚集的陰暗角落。一座橋，濃縮了 Karlín 的工業歷史、廢棄與再生。</p>
+</div>
+</div>
+<h2 id="人-權力">人 × 權力</h2>
+<ul>
+<li><strong>Alois Mock（奧地利外長）與 Gyula Horn（匈牙利外長）</strong>：1989 年 6 月在 Sopron 象徵性剪斷鐵絲網。為了這場媒體活動，匈牙利人還特地重建了一段鐵絲網——因為真正的鐵絲網早就拆光了。</li>
+<li><strong>Árpád Bella</strong>：Sopron 邊防站長，1989 年 8 月 19 日泛歐野餐時，數百東德人衝向邊界大門，Bella 下令邊防軍不開槍。此舉避免了可能的屠殺，但也讓他被許多同僚視為叛徒。</li>
+<li><strong>開發商與仕紳化</strong>：2002 年洪水後，國際開發商快速進駐 Karlín，將廢棄廠房改為高級辦公室和住宅。Amazon Court、International Business Center 等玻璃帷幕建築取代了舊廠房。原住民（尤其是羅姆人社群）被逐出，仕紳化過程引起批評。</li>
+</ul>
+<h2 id="錢-經濟">錢 × 經濟</h2>
+<h3 id="outlet-經濟學">Outlet 經濟學</h3>
+<p>Outlet 不是工廠「清庫存」那麼簡單。現代 outlet 是一個精密設計的<strong>雙軌通路系統</strong>：</p>
+<ol>
+<li><strong>真實功能</strong>：根據哈佛商學院研究，品牌廠商利用 outlet 進行<strong>市場區隔（market segmentation）</strong>——願意開車一小時去郊區的消費者（時間成本低、價格敏感度高），和走進市中心專賣店的消費者（時間成本高、服務敏感度高），其實是兩群人。Outlet 透過實體距離創造「摩擦成本」，讓這兩群人不會互相串流。</li>
+<li><strong>專為 Outlet 生產</strong>：多達 85% 的 outlet 商品從未進過專賣店——它們是「工廠線」（factory line），用較低成本材料專門為 outlet 製造，掛著同樣的 Logo 但不同的品質。你看到的「原價 $120 現在 $48」——那個「原價」從來沒真實存在過，是心理定錨效應的產物。</li>
+<li><strong>庫存風險管理</strong>：品牌將當季新品先放專賣店（高利潤），過季後轉 outlet（低利潤但至少回收成本）。同時 outlet 也作為「安全閥」：若某款產品預測銷量失準，多餘庫存直接送 outlet，不影響專賣店形象。</li>
+</ol>
+<h3 id="中歐貿易路線的-2000-年物流史">中歐貿易路線的 2000 年物流史</h3>
+<p>從 Parndorf 所在的布爾根蘭平原到布拉格，這條走廊自古就是物流命脈：</p>
+<ul>
+<li><strong>琥珀之路（Bernsteinstraße）</strong>，自青銅時代（約 2000 BC）已存在。琥珀從波羅的海經 Vistula 河 → Moravská brána（摩拉維亞門戶）→ Morava 河谷 → Carnuntum（維也納東方 50 公里，羅馬邊境重鎮）→ Aquileia（亞德里亞海）。Plinius 記載暴君 Nero 曾派遣羅馬騎兵沿此路北上採購琥珀，回程多到競技場的護網都用琥珀裝飾。</li>
+<li><strong>鹽之路（Salzstraße）</strong>，中世紀哈勒（Halle）的鹽礦經由「捷克階梯」（Böhmische Steige）穿過礦山進入波希米亞，送達布拉格。鹽在中世紀歐洲就是「白金」，因為它是保存肉類的唯一方法。</li>
+<li><strong>帝國郵路</strong>，18 世紀哈布斯堡帝國建立系統化驛站網絡，維也納—布拉格成為主要路線之一，車程約 3–5 天。</li>
+<li><strong>D1 高速公路</strong>，1939 年納粹時期動工（原本規劃為 Reichsautobahn Breslau–Wien 的一部分），1942 年停工，1950 年被共產政府廢棄，1967 年重啟，1980 年終於通到布爾諾——比原定計畫晚了 40 年。最後一段 Říkovice–Přerov 直到 2025 年 12 月才完工，前後耗時 86 年。</li>
+</ul>
+<h3 id="1989-前後捷克家庭的消費模式對比">1989 前後：捷克家庭的消費模式對比</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>1988 年（共產晚期）</th>
+<th>1998 年（轉型十年後）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>食物支出佔比</strong></td>
+<td>約 30–35%（雖名義價格低，但選擇極少，排隊耗時）</td>
+<td>約 20–25%（價格上漲但收入成長更快；品牌、品類選擇爆炸性增加）</td>
+</tr>
+<tr>
+<td><strong>日常購物</strong></td>
+<td>國營雜貨店（ jednota），排隊買麵包、牛奶；有貨就買，沒有選擇權</td>
+<td>Tesco 等外資大賣場，一次購足一週所需；出現專賣店、精品店</td>
+</tr>
+<tr>
+<td><strong>耐用品</strong></td>
+<td>一台黑白／彩色電視、一台冰箱、一台洗衣機；洗碗機、微波爐幾乎不存在</td>
+<td>彩色電視 1–2 台、微波爐、全自動洗衣機、家庭電腦（1990s 末）、手機（1990s 末）</td>
+</tr>
+<tr>
+<td><strong>交通</strong></td>
+<td>一台 Škoda（需排隊數年才能交車）；多數家庭無車</td>
+<td>一戶一車已成常態；中產家庭兩台車</td>
+</tr>
+<tr>
+<td><strong>休閒消費</strong></td>
+<td>幾乎不存在；出國旅遊受嚴格管制</td>
+<td>週末逛購物中心、去電影院、出國旅遊（歐盟內）成為中產日常</td>
+</tr>
+<tr>
+<td><strong>心態</strong></td>
+<td>「有貨就搶」的短缺經濟心理</td>
+<td>「比品質、比品牌、比價格」的消費者心理</td>
+</tr>
+</tbody>
+</table>
+<h2 id="文化">文化</h2>
+<p>捷克消費文化的轉變可以透過一部電影來讀：<strong>《Czech Dream》（2002）</strong>——導演騙民眾說郊區將開一家大型量販店，投入大量廣告，開幕當天湧入三千人，結果發現現場只有一面畫著量販店外觀的帆布。這部紀錄片精準捕捉了後共產社會對「購物」近乎饑渴的集體心態。</p>
+<p>捷克社會學家 Jiří Večerník 曾用一句話總結：「從共產主義到消費主義（consumism），捷克社會只用了不到十五年。」</p>
+<p>這種「消費狂歡」也有其陰暗面：2000 年代中歐成為全球快時尚的超級市場。Parndorf 這類跨國 Outlet 不僅服務本地與國際觀光客，也靠中歐的廉價勞動力與生產成本來支撐其供應鏈——你在 Outlet 買到的「德國品牌」衣服，很可能就是在捷克或羅馬尼亞縫製的。</p>
+<h2 id="生態-地理">生態 × 地理</h2>
+<ul>
+<li><strong>布爾根蘭平原</strong>：潘諾尼亞盆地的一部分，地勢平坦、土地廉價，天然適合公路樞紐與大型開發。但這片平原也是 Neusiedler See（新錫德爾湖）——中歐最大的草原湖，聯合國世界遺產——所在的生態敏感區。Outlet 的擴張與溼地保護之間的衝突從未停止。</li>
+<li><strong>伏爾塔瓦河與 Karlín</strong>：Karlín 之所以在 2002 年全淹，不是運氣差而是地理宿命——它位於伏爾塔瓦河的古河道上，19 世紀的工業開發填平了河汊和洪泛區，蓋滿工廠。洪水只是自然收回原有的空間。洪水後布拉格市政府修改分區法，強制新建築須包含防洪設計（可移動防洪閘、抬高地面層等）。</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">從地圖看貿易路線</div>
+<div class="callout-content"><p>打開 Google Maps，從 Parndorf 往東北拉到布拉格：A4→A6→D2→D1。這段路線幾乎完全疊合在羅馬時代琥珀之路的路線上——Carnuntum（A4 旁）→ Morava 河谷（D2 走向）→ 摩拉維亞門戶（D1 往北）→ 波希米亞。兩千年來，人與貨物走的是同一條走廊，只是路面從泥土變成柏油。</p>
+</div>
+</div>
+<h2 id="今日看點對照">今日看點對照</h2>
+<ul>
+<li><strong>Parndorf Designer Outlet</strong>（行程上午）：目前有超過 160 家品牌。現場 Global Blue 退稅櫃檯可直接退現金（最低消費 €75.01/店/張收據）。持非歐盟護照者在結帳時即需出示要求退稅單。</li>
+<li><strong>A4 公路 Carnuntum 附近</strong>（車程會經過）：羅馬帝國在多瑙河邊境的最大軍事城鎮遺址。你現在用 100 公里時速飛馳的公路，兩千年前是羅馬軍團的補給線。</li>
+<li><strong>Florenc 公車總站周邊</strong>（抵達布拉格後的區域）：1970 年代社會主義風格的交通樞紐。它旁邊的 Negrelliho viadukt 下方，近五年已變成布拉格最活躍的「拱廊文化區」，咖啡館、精品店、設計師工作室林立——從骯髒到時尚，濃縮了 Karlín 的再生故事。</li>
+</ul>
+<h2 id="哇原來是這樣細節">「哇，原來是這樣」細節</h2>
+<ol>
+<li><strong>Outlet 的「原價」七成是假的</strong>：哈佛商學院研究發現，高達 85% 的 outlet 產品是專門為 outlet 生產的「工廠線」，從未在專賣店出現過。你看到的標籤原價是心理錨定，目的是讓你覺得買到便宜。</li>
+<li><strong>D1 公路比中華民國還老</strong>：1939 年動工、2025 年才全線通車，總計 86 年——建一條高速公路的時間比一個國家的壽命還長。中間經歷了納粹、共產、天鵝絨革命、歐盟加入，每一段路都是一部政治史。</li>
+<li><strong>為了剪鐵絲網，先重建鐵絲網</strong>：1989 年 6 月的 Mock–Horn 剪鐵絲網儀式，因為匈牙利早在一個月前就把所有鐵絲網拆光了，為了拍照還得特地重建 200 公尺。鐵幕的終結，從一場精心設計的公關活動開始。</li>
+</ol>
+<h2 id="來源">來源</h2>
+<ul>
+<li>Wikipedia — Amber Road: https://en.wikipedia.org/wiki/Amber_Road</li>
+<li>Wikipedia — Pan-European Picnic: https://en.wikipedia.org/wiki/Pan-European_Picnic</li>
+<li>Wikipedia — Protection of Czechoslovak borders: https://en.wikipedia.org/wiki/Protection_of_Czechoslovak_borders_during_the_Cold_War</li>
+<li>Wikipedia — D1 motorway (Czech Republic): https://en.wikipedia.org/wiki/D1_motorway_(Czech_Republic)</li>
+<li>Harvard Business School — Why Outlet Stores Exist: https://www.hbs.edu/ris/Publication%20Files/Outlet_Stores_MktSci_revised3_ca00662f-9638-4a25-92ca-0c98e8f0fa93.pdf</li>
+<li>Kellogg Insight — The Outlet Mall: https://insight.kellogg.northwestern.edu/article/the_outlet_mall</li>
+<li>Prague Morning — 20 Years After the Floods. Karlín Transformed: https://praguemorning.cz/20-years-after-the-floods-karlin-undergone-transformation-and-further-development-awaits/</li>
+<li>Parndorf Fashion Outlet — Tax-Free Shopping: https://parndorffashionoutlet.com/en/tax-free-shopping/</li>
+<li>The Roman Amber Road: https://bernsteinstrasse-burgenland.at/en/the-roman-amber-road-from-the-adriatic-to-the-danube-region/</li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(5);return false">← Day5</a>
+      <a href="#" class="pagination-link" onclick="showDay(7);return false">Day7 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day7-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(6);return false">← Day6</a>
+      <a href="#" class="next-link" onclick="showDay(8);return false">Day8 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 7</div>
+    <h1>Day7 — 波希米亞王權——布拉格城堡與舊城</h1>
+    <div class="tag-list"><span class="tag">布拉格</span><span class="tag">波希米亞</span><span class="tag">查理四世</span><span class="tag">哥德建築</span><span class="tag">天文鐘</span><span class="tag">卡夫卡</span></div>
+  </header>
+  
+<h2 id="一句話定位">一句話定位</h2>
+<blockquote>
+<p>布拉格城堡不是一座城堡，而是一座石頭構成的權力劇場——七個世紀以來，每位統治者都在同一片山脊上增刪改建，把自己的政治宣言刻進立面、塔樓與彩繪玻璃裡。</p>
+</blockquote>
+<h2 id="時間線">時間線</h2>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>∼880</td>
+<td>布拉格城堡奠基（普熱米斯爾王朝）</td>
+</tr>
+<tr>
+<td>929/935</td>
+<td>瓦茨拉夫公爵（聖瓦茨拉夫）建造第一座聖維特圓形教堂，葬於此</td>
+</tr>
+<tr>
+<td>1060</td>
+<td>斯皮季赫涅夫二世改建為羅馬式長方形教堂</td>
+</tr>
+<tr>
+<td>1344</td>
+<td>查理四世啟動哥德式主教座堂建造工程，11月21日奠基</td>
+</tr>
+<tr>
+<td>1348</td>
+<td>設立布拉格新城（Nové Město），創立查理大學</td>
+</tr>
+<tr>
+<td>1357.7.9 5:31</td>
+<td>查理大橋奠基（迴文時間 135797531）</td>
+</tr>
+<tr>
+<td>1410</td>
+<td>天文鐘（Pražský orloj）安裝，由 Mikuláš of Kadaň 與 Jan Šindel 製作</td>
+</tr>
+<tr>
+<td>1419–1434</td>
+<td>胡斯戰爭，聖維特教堂建造中斷</td>
+</tr>
+<tr>
+<td>1490</td>
+<td>Hanuš 可能加裝日曆盤（傳說中他後來被弄瞎）</td>
+</tr>
+<tr>
+<td>1541</td>
+<td>大火燒毀城堡及教堂部分結構</td>
+</tr>
+<tr>
+<td>1597</td>
+<td>魯道夫二世准許城堡衛士在城牆拱洞中建造住所→黃金巷</td>
+</tr>
+<tr>
+<td>1618.5.23</td>
+<td>布拉格拋窗事件，引發三十年戰爭（1618–1648）</td>
+</tr>
+<tr>
+<td>1729</td>
+<td>聖約翰·聶波穆克封聖</td>
+</tr>
+<tr>
+<td>1733–1736</td>
+<td>Fischer von Erlach 打造聶波穆克的 2 噸銀墓</td>
+</tr>
+<tr>
+<td>1859</td>
+<td>成立聖維特教堂完成協會，啟動新哥德式復工</td>
+</tr>
+<tr>
+<td>1916–1917</td>
+<td>卡夫卡在黃金巷 22 號寫作</td>
+</tr>
+<tr>
+<td>1929.5.12</td>
+<td>聖維特主教座堂正式祝聖（捷克建國 10 週年）</td>
+</tr>
+<tr>
+<td>1931</td>
+<td>慕夏彩繪玻璃安裝完成</td>
+</tr>
+</tbody>
+</table>
+<h2 id="空間-城市規劃">空間 × 城市規劃</h2>
+<h3 id="一座建在防禦邏輯上的城市">一座建在防禦邏輯上的城市</h3>
+<p>布拉格城堡建於伏爾塔瓦河（Vltava）左岸的山脊上，海拔約 250 公尺，居高臨下掌控渡口。這不是隨機選擇——9 世紀波希米亞公爵選址在此，是因為這裡是河流最窄處的制高點，任何試圖渡河的軍隊都在射程之內。</p>
+<p>城堡本身呈不規則橢圓形，長軸 570 公尺，平均寬 128 公尺，面積 7.28 公頃。這個尺寸不只是大而已——它是一座「有圍牆的城市」，而非單一建築。城堡內部包括三座庭院、一座主教座堂、一座宮殿、數條街道、防禦塔樓，以及一座監獄（白塔）。這在歐洲城堡中極為罕見，多數城堡是單一主體建築，而布拉格城堡從一開始就被設計為一座縮影城市。</p>
+<h3 id="查理四世的新城天城在地上的投影">查理四世的新城：天城在地上的投影</h3>
+<p>1348 年，查理四世（Charles IV, Karl IV）規劃了’‘‘布拉格新城（Nové Město）’’'。這不是隨意擴張，而是一次按照《聖經·啟示錄》中的「天上耶路撒冷」來設計的有意識都市計畫：</p>
+<ul>
+<li>新城設有 4 座城門（對應啟示錄的 4 個活物）</li>
+<li>24 座防禦塔（對應 24 位長老）</li>
+<li>五座教堂的配置形成一個從空中俯瞰可見的十字架——聖母瑪利亞 Slovany 教堂、聖母升天與聖查理大帝教堂、聖凱瑟琳教堂、聖阿波利納教堂，以及聖母領報 Na trávníčku 教堂</li>
+<li>查理廣場（Karlovo náměstí）是當時歐洲最大的廣場之一，作為新城的中央市集</li>
+</ul>
+<p>查理四世在巴黎受教育，見證了法王路易九世（聖路易）的理想城市規劃。他將布拉格重新定義為「新耶路撒冷」——神聖羅馬帝國的精神首都。</p>
+<h3 id="天文鐘可讀的宇宙模型">天文鐘：可讀的宇宙模型</h3>
+<p>1410 年安裝的天文鐘不僅是計時器，更是中世紀宇宙觀的縮影。天文鐘的面盤是一個機械化的星盤（astrolabe），以地心說（Ptolemaic system）為基礎，顯示地球為宇宙中心的天空運動。</p>
+<div class="callout callout-note">
+<div class="callout-title">天文鐘的四種時間</div>
+<div class="callout-content"><ol>
+<li><strong>波希米亞古時（Old Czech Time）</strong>：外圈金色哥德數字，日落為一天的開始（一天 24 小時，隨季節調整）</li>
+<li><strong>中歐時間（CET）</strong>：第二圈羅馬數字，就是我們今天用的 24 小時制</li>
+<li><strong>巴比倫時間（Babylonian Time）</strong>：內圈黑色阿拉伯數字，從日出到日落分成 12 等分（夏季一小時更長，冬季更短）——布拉格天文鐘是世界上唯一仍在顯示巴比倫時間的公共鐘</li>
+<li><strong>恆星時（Sidereal Time）</strong>：小金星指針，用於占星計算</li>
+</ol>
+</div>
+</div>
+<p>這座鐘的設計者 Mikuláš of Kadaň 與 Charles 大學天文學教授 Jan Šindel，將當時最先進的天文學知識濃縮進一座市政鐘樓。<strong>1459 年的一份星盤文件明確記錄占星師曾使用這座時鐘來計算行星位置，證明它是中世紀專業占星工具，不只是觀光噱頭。</strong></p>
+<h2 id="人-權力">人 × 權力</h2>
+<h3 id="查理四世建造者皇帝">查理四世：建造者皇帝</h3>
+<p>查理四世（1316–1378）是布拉格之所以成為布拉格的核心人物。他是盧森堡王朝的波希米亞國王，1355 年加冕為神聖羅馬帝國皇帝。他的統治策略不是戰爭，而是’‘‘建造’’'。</p>
+<p>他曾經寫道：「一位統治者的偉大不在於他征服了多少土地，而在於他建造了多少永恆的建築。」他在位期間完成了：</p>
+<ul>
+<li>布拉格新城都市計畫</li>
+<li>聖維特主教座堂啟動（1344，仍在位時與父親一起奠基）</li>
+<li>查理大橋（1357）</li>
+<li>查理大學（1348）——中歐第一所大學</li>
+<li>Karlštejn 城堡（存放帝國珍寶）</li>
+</ul>
+<p>查理對占星術的信仰深刻影響了布拉格的天際線。他從未在未諮詢占星師的情況下啟動重大工程。</p>
+<h3 id="聖約翰聶波穆克一個被創造的聖人">聖約翰·聶波穆克：一個被創造的聖人</h3>
+<p>聖約翰·聶波穆克（John of Nepomuk, Jan Nepomucký）的歷史與傳說需要分開看待：</p>
+<ul>
+<li>
+<p><strong>歷史事實</strong>：他本名 Jan z Pomuku，約 1340 年生，1393 年被瓦茨拉夫四世（Václav IV）下令逮捕、刑求並從查理大橋（當時仍稱石橋）丟入伏爾塔瓦河溺死。真正的原因是他與大主教 Jan z Jenštejna 站在同一邊，反對國王試圖操控克拉德魯比修道院（Kladruby）院長選舉。這是一場’‘‘政治謀殺’’'，而非宗教迫害。</p>
+</li>
+<li>
+<p><strong>傳說演變</strong>：1459 年編年史家 Thomas Ebendorfer 首次將他的死因改寫為「不願透露皇后告解內容」。此後這個版本不斷增補：嘴唇浮現五顆星星、河水乾涸、天使顯靈等細節。1729 年教廷以此傳說事蹟將他封聖。</p>
+</li>
+<li>
+<p><strong>1961 年的轉折</strong>：天主教會官方承認「因告解保密而死」的版本是虛構的。但此時聶波穆克的文化地位已經無法逆轉。</p>
+</li>
+</ul>
+<div class="callout callout-warning">
+<div class="callout-title">你今天在查理大橋上觸摸的聖約翰雕像，源於一個 1991 年才發明的傳統——當時一位導遊鼓勵遊客觸摸銅板許願，後來這個習慣才擴散開來。這不代表它「不真實」，而是說布拉格的每一層神話都有自己的歷史時間。</div>
+<div class="callout-content"></div>
+</div>
+<h3 id="1620-年決定了-300-年">1620 年決定了 300 年</h3>
+<p>三十年戰爭中的白山戰役（Battle of White Mountain, 1620）發生在布拉格郊外。新教徒軍隊被天主教聯盟擊敗後，27 位波希米亞貴族領導人在舊城廣場被公開處決。哈布斯堡王朝從此牢牢控制波希米亞長達 300 年，捷克語被貶為農民用語，德語成為行政語言——這是理解布拉格民族主義藝術的關鍵背景。</p>
+<h2 id="錢-經濟">錢 × 經濟</h2>
+<h3 id="伏爾塔瓦河的貿易邏輯">伏爾塔瓦河的貿易邏輯</h3>
+<p>布拉格從 9 世紀就控制了中歐最重要的南北貿易路線。伏爾塔瓦河是可通航的黃金水路，連接波羅的海（經易北河）與多瑙河流域。查理大橋成為這條路線上的關鍵節點——它是伏爾塔瓦河上唯一的固定橋樑，直到 1841 年。</p>
+<h3 id="黃金巷名字的真相">黃金巷：名字的真相</h3>
+<div class="callout callout-note">
+<div class="callout-title">黃金巷從來不是煉金術士住的地方</div>
+<div class="callout-content"><p>這個名稱的來源有三種說法，每一種都比「煉金術士」更接地氣：</p>
+<ol>
+<li>16 世紀城堡衛士（紅衣射手）在此居住——他們是城堡的武裝守衛，不是祕術煉金者</li>
+<li>名稱「Zlatnická」來自金匠（zlatníci）——但歷史學家認為以當時 Hradčany 區的貧窮程度，金匠不太可能住在這裡</li>
+<li>■ 最諷刺的版本：名稱來自街道的衛生狀況——16 間房屋只有 2 個簡陋廁所，穢物堆積的「金色」是一種黑色幽默</li>
+</ol>
+</div>
+</div>
+<p>1597 年，魯道夫二世（Rudolf II）——一位醉心於鍊金術與神祕學的皇帝——‘’‘准許’''城堡衛士在城牆拱洞中自費建造住所。這些小屋寬僅 4 公尺、深 2.2 公尺，原本沒有任何舒適可言。恰恰是魯道夫對祕術的狂熱導致後人產生了黃金巷與鍊金術有關的浪漫想像——實際上他的鍊金實驗室在 Vikářská 街與 Mihulka 塔。</p>
+<h3 id="rudolf-ii-與布拉格的黃金時代">Rudolf II 與布拉格的「黃金時代」</h3>
+<p>魯道夫二世（1552–1612）將神聖羅馬帝國宮廷遷至布拉格，使其成為歐洲的文化與科學中心。他狂熱收藏藝術品（大英圖書館的羅浮宮級收藏）、贊助天文學家第谷·布拉赫（Tycho Brahe）與克卜勒（Johannes Kepler），並廣泛接待鍊金術士與神祕學家。他在位時期布拉格被稱為「歐洲的魔幻首都」。</p>
+<h2 id="文化">文化</h2>
+<h3 id="慕夏的彩繪玻璃新藝術的民族宣言">慕夏的彩繪玻璃：新藝術的民族宣言</h3>
+<p>1931 年安裝於聖維特主教座堂北側通廊的慕夏（Alphons Mucha, Alfons Mucha）彩繪玻璃，由 Slavia 銀行出資贊助。這不僅僅是一扇窗——它是捷克民族運動的彩繪宣言。</p>
+<p>窗戶中央描繪聖瓦茨拉夫（「善王瓦茨拉夫」）與祖母聖路德米拉（St. Ludmila）跪地祈禱，上方是聖西里爾（Cyril）與聖美多德（Methodius）——9 世紀的希臘傳教士，將基督教與’‘‘斯拉夫文字’’'帶入大摩拉維亞。最下方是慕夏經典的女性形象，分別象徵捷克與斯洛伐克民族。</p>
+<p>這扇窗的核心敘事不是宗教故事，而是’‘‘斯拉夫民族的精神譜系’’'：西里爾和美多德創造了斯拉夫字母（格拉哥里字母），聖瓦茨拉夫代表波希米亞的主權傳統，下方的少女代表 1918 年才剛從哈布斯堡帝國獨立的捷克斯洛伐克共和國。這是一幅用彩繪玻璃畫的民族建國敘事。</p>
+<p>慕夏將他在《斯拉夫史詩》（Slav Epic, Slovanská epopej）中的美學直接移植到教堂空間——色彩飽和、線條流暢、充滿象徵符號。但不同於他在巴黎的海報（如為莎拉·伯恩哈特設計的《吉絲夢妲》），這扇窗的風格更莊嚴、更接近拜占庭聖像畫傳統。</p>
+<h3 id="卡夫卡在-22-號為寫作而租的工作室">卡夫卡在 22 號：為寫作而租的工作室</h3>
+<p>法蘭茲·卡夫卡（Franz Kafka）從未在黃金巷 22 號「居住」過。1916 年夏天，他的妹妹 Ottla 租下這間小屋，作為她與丈夫 Josef David 在軍中休假時的約會場所。卡夫卡趁妹妹不在時借用這裡寫作——他需要逃離父母公寓的噪音和父親 Hermann Kafka 的壓迫性存在。</p>
+<p>從 1916 年 11 月到 1917 年 3 月，卡夫卡在這裡寫下了收錄於《鄉村醫生》（<em>Ein Landarzt</em>）的短篇小說。這些故事瀰漫著孤獨、身體的脆弱與荒誕——這間僅能容納一張書桌的小屋，與其說是文學聖地，不如說是卡夫卡為自己創造的’‘‘心理隔離艙’’'。</p>
+<p>卡夫卡身高超過 180 公分，而 22 號的門框極低——他進出必須彎腰。這種身體上的壓迫感，巧合地呼應了他筆下人物不斷遭遇的空間困境。</p>
+<h3 id="天文鐘偽造但有用的傳說">天文鐘：偽造但有用的傳說</h3>
+<p>天文鐘的「鐘匠被弄瞎」傳說——據說市議員為了防止 Hanuš 複製這座鐘而將他弄瞎——是 19 世紀作家 Alois Jirásek 根據一份 1490 年的錯誤文獻推廣開來的。1961 年，天文學史家 Zdeněk Horský 發現 1410 年的原始文件，證明天文鐘的實際作者是 Mikuláš of Kadaň（鐘匠）與 Jan Šindel（天文學家），Hanuš（Jan Růže）只是在 1490 年進行過修復。</p>
+<p>但這個傳說之所以存活，是因為它滿足了更深層的文化需求：</p>
+<ol>
+<li><strong>對工匠神技的敬畏</strong>：中世紀城市需要神話來解釋為什麼某個作品「無法被超越」</li>
+<li><strong>布拉格的自我神話化</strong>：一座被獨眼巨人般的技藝所守護的城市更有魅力</li>
+<li><strong>旅遊經濟的需要</strong>：更浪漫的故事 = 更多遊客 = 更多收入</li>
+</ol>
+<p>這在布拉格並非孤例——查理大橋的「不朽保證時間 135797531」同樣在史實與傳說之間存在距離。中世紀工匠和統治者深知’‘‘故事’’'本身就是一種建築材料。</p>
+<h2 id="生態-地理">生態 × 地理</h2>
+<h3 id="七丘之城">七丘之城</h3>
+<p>布拉格與羅馬一樣建在七座山丘上。這不是巧合——中世紀的城市建造者刻意模仿羅馬的格局。城堡所在的 Hradčany 山丘是七丘中最高的（約 250 公尺），使其成為自然防禦中心。</p>
+<p>伏爾塔瓦河在城堡山腳下形成一個 S 形彎道，這不是一個適合建橋的位置（水流湍急、季節性洪水頻繁），但卻是渡河距離最短的點。查理四世建造查理大橋時，工程師必須克服極端的水文條件——大橋的 16 個橋拱和 3 座橋塔是針對伏爾塔瓦河的冰凌與洪水設計的。</p>
+<h3 id="查理大橋的迴文數字時間線">查理大橋的迴文數字時間線</h3>
+<p>查理四世於 1357 年 7 月 9 日 5 點 31 分（舊波希米亞時間）放下第一塊基石，形成以下數字序列：</p>
+<pre><code>1 3 5 7 9 7 5 3 1
+│ │ │ │ │ │ │ │ │
+│ │ │ │ │ │ │ │ └── 1（舊波希米亞時間 5:31 的「1」）
+│ │ │ │ │ │ │ └──── 3（5:31 的「3」）
+│ │ │ │ │ │ └────── 5（5:31 的「5」）
+│ │ │ │ │ └──────── 7（7月）
+│ │ │ │ └────────── 9（9日）
+│ │ │ └──────────── 7（年份 1357 的末位）
+│ │ └────────────── 5（1357 的第三位）
+│ └──────────────── 3（1357 的第二位）
+└────────────────── 1（1357 的首位）
+</code></pre>
+<p>這個序列的意義：</p>
+<ul>
+<li><strong>迴文結構</strong>：正向與反向讀取相同（135797531），在中世紀數祕學中被認為具有保護力量</li>
+<li><strong>金字塔形</strong>：數字先升後降，形似橋樑的拱形——選擇這個日期等於將橋的形狀「刻入」時間本身</li>
+<li><strong>「橋的數字」</strong>：從 1 到 9 再到 1的結構，在占星學上被解釋為「連接天與地的通道」</li>
+</ul>
+<div class="callout callout-note">
+<div class="callout-title">中世紀占星術與城市建設的關係</div>
+<div class="callout-content"><p>對現代人來說，將建築奠基時間交給占星師決定似乎難以理解。但在 14 世紀的宇宙觀中，‘’‘行星位置會影響物質世界的穩定性’‘’。</p>
+<p>查理四世的宮廷占星師 Havel of Strahov 選擇這個時間的理由：</p>
+<ul>
+<li><strong>火星在巨蟹座</strong>（水象星座→與橋下的水建立和諧關係）</li>
+<li><strong>月亮在雙魚座</strong>（亦是水象）</li>
+<li><strong>太陽在獅子座</strong>（獅子是波希米亞王國的紋章動物→強化王權）</li>
+<li><strong>土星位置吉利</strong>（土星代表建築物長久穩固）</li>
+</ul>
+<p>同樣的占星邏輯也決定了聖維特教堂的方位與查理大學的創立日期。布拉格是一座從奠基時間就充滿天文計算的城市。</p>
+<p>2019 年的研究發現了另一層巧合：夏至傍晚站在舊城橋塔（Old Town Bridge Tower）底部，太陽會穿過塔門、照亮聖維特教堂的王冠珍寶室、最後在聖瓦茨拉夫墓上方「第二次落下」——這個被稱為「Pražské slunovratové mystérium」的現象，很可能是查理四世占星師刻意設計的天文對齊。</p>
+</div>
+</div>
+<h2 id="今日看點對照">今日看點對照</h2>
+<h3 id="你在城堡看到的">你在城堡看到的</h3>
+<table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>背後的故事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>聖維特教堂西側雙塔</td>
+<td>19 世紀新哥德式完成，由 Josef Mocker 與 Kamil Hilbert 設計，刻意模仿中世紀風格但並非中世紀原件</td>
+</tr>
+<tr>
+<td>慕夏彩繪玻璃（北側通廊）</td>
+<td>不是古老彩繪——1931 年才安裝，資金來自 Slavia 銀行，是慕夏民族主義藝術的巔峰</td>
+</tr>
+<tr>
+<td>聶波穆克的 2 噸銀墓</td>
+<td>1733–1736 年製作，設計師 Joseph Emanuel Fischer von Erlach，用近 2 噸純銀。墓中原本展示的「舌頭聖髑」在 1973 年被科學鑑定為腦組織</td>
+</tr>
+<tr>
+<td>黃金巷五顏六色的小屋</td>
+<td>1950 年代才漆成彩色，目的是營造「童話般的浪漫氛圍」以吸引觀光客</td>
+</tr>
+<tr>
+<td>黃金巷 22 號卡夫卡故居</td>
+<td>現為書店，1950 年代之前這裡住過占卜師 Matylda Průšová（她因預言第三帝國倒台被蓋世太保逮捕，死於審訊中）</td>
+</tr>
+<tr>
+<td>天文鐘每整點的十二使徒遊行</td>
+<td>最初的天文鐘沒有這些使徒——他們是 18 世紀才被加上的巴洛克式「裝飾」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="三件讓你哇原來是這樣的事">三件讓你「哇，原來是這樣」的事</h3>
+<ol>
+<li>
+<p><strong>查理大橋的奠基時間不是傳說——它真的是一個精心計算的占星時刻</strong>。1357 年 7 月 9 日 5:31 的迴文數字 1-3-5-7-9-7-5-3-1（形成年份 1357，月日 7/9，時間 5:31）不僅是護符，更將橋的拱形結構映射到時間軸上。如今你站在舊城橋塔，夏至傍晚可以看到太陽穿過塔門兩次——這是查理四世的占星師留下的天文彩蛋。</p>
+</li>
+<li>
+<p><strong>聖約翰·聶波穆克的「舌頭聖髑」其實是腦組織</strong>。1729 年開棺時發現的「活著的舌頭」讓全歐洲震動，被視為神蹟。但 1973 年科學分析證實那只是腦部組織——因為被血液浸潤而呈現紅色舌狀。數百萬朝聖者為一個科學誤判走了 250 年的路。</p>
+</li>
+<li>
+<p><strong>黃金巷的名字來源可能是一個髒笑話</strong>。最浪漫的傳說說它是煉金術士提煉黃金的地方，但歷史學家認為更可信的版本是：16 間小屋只有 2 個廁所，街道經常被穢物覆蓋——「黃金」是諷刺性的黑色幽默，就像把垃圾場叫作「黃金海岸」。</p>
+</li>
+</ol>
+<h2 id="來源">來源</h2>
+<ul>
+<li><a href="https://www.guinnessworldrecords.com/world-records/69343-largest-ancient-castle">Prague Castle - Guinness World Records</a></li>
+<li><a href="https://en.wikipedia.org/wiki/St._Vitus_Cathedral">St. Vitus Cathedral - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Prague_astronomical_clock">Prague Astronomical Clock - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Defenestrations_of_Prague">Defenestrations of Prague - Wikipedia</a></li>
+<li><a href="https://www.expats.cz/czech-news/article/on-this-day-the-secrets-of-prague-s-golden-alley">Golden Lane - expats.cz</a></li>
+<li><a href="https://www.alamy.com/stock-photo/silver-tomb-st-john-of-nepomuk.html">The Silver Tomb of St. John of Nepomuk - Alamy</a></li>
+<li><a href="https://praguemorning.cz/charles-iv-emperor-and-esoterist/">Charles IV Emperor and Esoterist - Prague Morning</a></li>
+<li><a href="https://www.unexpectedtraveller.com/superstition-charles-bridge/">The superstition behind Charles Bridge</a></li>
+<li><a href="https://hyperionblackthorne.substack.com/p/the-prague-orloj-chronos-of-bohemia">Prague Orloj: Chronos of Bohemia</a></li>
+<li><a href="https://prague.eu/en/objevujte/in-the-footsteps-of-alphonse-mucha-the-cathedral-of-sts-vitus-wenceslas-and-adalbert/">Mucha Stained Glass - Prague.eu</a></li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(6);return false">← Day6</a>
+      <a href="#" class="pagination-link" onclick="showDay(8);return false">Day8 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day8-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(7);return false">← Day7</a>
+      <a href="#" class="next-link" onclick="showDay(9);return false">Day9 →</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 8</div>
+    <h1>Day8 — 捷克靈魂——從民族復興到天鵝絨革命</h1>
+    <div class="tag-list"><span class="tag">捷克</span><span class="tag">歷史</span><span class="tag">民族復興</span><span class="tag">卡夫卡</span><span class="tag">天鵝絨革命</span><span class="tag">共產主義</span><span class="tag">啤酒</span><span class="tag">布拉格</span><span class="tag">猶太區</span></div>
+  </header>
+  
+<blockquote>
+<p>一個曾經「不存在」的語言，如何在兩百年內重新成為一個民族的靈魂；一個被帝國支配了三百年的小國，如何在不流一滴血的情況下兩次推翻政權——這是捷克靈魂的故事。</p>
+</blockquote>
+<hr>
+<h2 id="時間線">時間線</h2>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1620</td>
+<td>白山戰役（Battle of White Mountain / Bitva na Bílé hoře），波希米亞新教貴族戰敗，哈布斯堡全面掌控捷克領土</td>
+</tr>
+<tr>
+<td>1627</td>
+<td>德語成為波希米亞官方語言，捷克語退出口語之外的所有正式場合</td>
+</tr>
+<tr>
+<td>1774</td>
+<td>瑪麗亞·德蕾莎推行義務教育，但授課語言為德語</td>
+</tr>
+<tr>
+<td>1792</td>
+<td>Dobrovský 出版《波希米亞語言史》（Geschichte der böhmischen Sprache）</td>
+</tr>
+<tr>
+<td>1818</td>
+<td>波希米亞王國博物館（Museum des Königreiches Böhmen）成立</td>
+</tr>
+<tr>
+<td>1834–1839</td>
+<td>Jungmann 出版五卷《捷德辭典》（Slovník česko-německý）</td>
+</tr>
+<tr>
+<td>1836–1867</td>
+<td>Palacký 出版《波希米亞史》（Geschichte von Böhmen）五卷</td>
+</tr>
+<tr>
+<td>1842</td>
+<td>皮爾森（Plzeň）釀造第一批金色拉格——世界第一瓶 Pilsner 誕生</td>
+</tr>
+<tr>
+<td>1883</td>
+<td>卡夫卡（Franz Kafka）出生於布拉格舊城區</td>
+</tr>
+<tr>
+<td>1918</td>
+<td>捷克斯洛伐克第一共和國成立，捷克語成為國語</td>
+</tr>
+<tr>
+<td>1924</td>
+<td>卡夫卡病逝於維也納近郊，遺體運回布拉格</td>
+</tr>
+<tr>
+<td>1939–1945</td>
+<td>納粹佔領，布拉格猶太區被保存作為「滅絕民族的博物館」</td>
+</tr>
+<tr>
+<td>1948</td>
+<td>共產黨政變，捷克斯洛伐克進入四十年共黨統治</td>
+</tr>
+<tr>
+<td>1978</td>
+<td>哈維爾（Václav Havel）撰寫《無權者的力量》（Moc bezmocných）</td>
+</tr>
+<tr>
+<td>1989/11/17</td>
+<td>天鵝絨革命爆發——警察在 Národní 街鎮壓學生遊行</td>
+</tr>
+<tr>
+<td>1989/11/27</td>
+<td>全國大罷工，超過 50% 人口停止工作</td>
+</tr>
+<tr>
+<td>1989/12/29</td>
+<td>哈維爾當選總統</td>
+</tr>
+<tr>
+<td>1993/1/1</td>
+<td>天鵝絨離婚——捷克與斯洛伐克和平分手</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>布拉格獲選為歐洲文化之都（European Capital of Culture）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="一捷克民族復興esk-nrodn-obrozen從灰燼中拼回語言">一、捷克民族復興（České národní obrození）：從灰燼中拼回語言</h2>
+<p>1620 年白山戰役之後，捷克新教貴族被屠戮殆盡，哈布斯堡王朝全面推行反宗教改革與日耳曼化。到 18 世紀末，捷克語已退縮為鄉下農民的土話（patois），知識階層、教會、行政、學校全部使用德語。法國啟蒙運動學者甚至認為捷克語已經「死透了」。</p>
+<p>然而，從 18 世紀末到 19 世紀中葉，三代「喚醒者」（buditelé）硬是把這個語言從墳墓裡拉了回來。</p>
+<h3 id="第一代dobrovsk17531829語言的考古學家">第一代：Dobrovský（1753–1829）——語言的考古學家</h3>
+<p>Josef Dobrovský 是捷克民族復興的「開山祖師」。他是耶穌會出身的天主教教士，學術興趣極廣——他是現代斯拉夫語言學（Slavistics）的奠基人。他並沒有民族主義熱情；他相信科學的語言描述，而非政治動員。</p>
+<p>他的關鍵貢獻：1792 年出版《波希米亞語言史》、1809 年出版《波希米亞語完整體系》（Ausführliches Lehrgebäude der böhmischen Sprache）——系統性地記錄了古老捷克語的語法規則。但他本人並不認為捷克語還能重返大雅之堂；他只是作為一個學者，「如實記錄」一種即將消失的語言。</p>
+<h3 id="第二代jungmann17731847語言的革命家">第二代：Jungmann（1773–1847）——語言的革命家</h3>
+<p>Josef Jungmann 和 Dobrovský 不同，他是真正的語言鬥士。他的目標明確：創造一套能與德語平起平坐的現代捷克語詞彙系統。</p>
+<p>手段是驚人的：他從《克拉利采聖經》（Bible kralická，1579–1613）的古老文本中挖掘古詞，從其他斯拉夫語言借詞，甚至自創新詞。他的五卷《捷德辭典》（1834–1839）包含約 12 萬個詞條，極大地擴充了捷克語的表達能力。</p>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>你在布拉格街頭看到的每一個捷克語招牌——從餐廳菜單到地鐵站名——都是建立在 Jungmann 的辭典基礎之上的。沒有他，今天的捷克人可能還在用德語點菜。</p>
+</div>
+</div>
+<h3 id="第三代palack17981876歷史的塑造者">第三代：Palacký（1798–1876）——歷史的塑造者</h3>
+<p>František Palacký 是捷克民族復興的思想總司令。他的五卷《波希米亞史》（德語版 1836 起，捷克語版 1848 起）是現代捷克民族認同的聖經。他在書中把捷克歷史解讀為「斯拉夫民主自由精神」與「德意志封建壓迫」之間的永恆鬥爭——並將胡斯運動（Hussite Wars，1419–1434）置為捷克歷史的核心段落。</p>
+<p>Palacký 還創立了 Matice česká（1831），一個以捷克語出版學術與大眾書籍的機構，相當於當時的捷克文化「出版司令部」。</p>
+<hr>
+<h2 id="二卡夫卡的布拉格三重邊際的孤獨">二、卡夫卡的布拉格：三重邊際的孤獨</h2>
+<blockquote>
+<p>「布拉格不會放你走。這個可愛的小母親長著爪子。」
+——卡夫卡，1920 年給 Milena Jesenská 的信</p>
+</blockquote>
+<p>Franz Kafka（1883–1924）的布拉格，和觀光客看見的童話城市截然不同。那是民族與語言界線最尖銳的年代。</p>
+<h3 id="三重邊際身份">三重邊際身份</h3>
+<p>Paul Eisner——卡夫卡的同代翻譯家——提出了著名的「三重隔都」（triple ghetto）概念：</p>
+<ul>
+<li><strong>在捷克人中，他是德語者</strong>：當時布拉格人口約 94% 說捷克語，德語人口僅 4.6%（1921 年普查）</li>
+<li><strong>在德語者中，他是猶太人</strong>：德語社會對猶太人的偏見始終存在，儘管卡夫卡的父親已完全融入德語中產階級</li>
+<li><strong>在猶太人中，他是世俗知識分子</strong>：卡夫卡不上猶太會堂，對猶太教儀式冷漠，因此也不被虔誠猶太社群接納</li>
+</ul>
+<p>卡夫卡活在一個「不屬於任何地方」的夾縫中。正如《審判》中主角 Josef K. 被一個德國人、一個捷克人和一個猶太人同時逮捕——這個細節是 Eisner 的經典解讀。</p>
+<h3 id="卡夫卡的布拉格空間">卡夫卡的布拉格空間</h3>
+<p>卡夫卡一生更換過多次住處，但幾乎全部集中在舊城廣場（Staroměstské náměstí）周邊步行五分鐘的範圍內。他的空間限制極為狹小——正如他自己說的：「這個狹小的空間限定了我的全部生活。」</p>
+<ul>
+<li><strong>出生地</strong>：舊城區與猶太區交界處，現今卡夫卡廣場（Náměstí Franze Kafky）</li>
+<li><strong>中學</strong>：金斯基宮（Palác Kinských）內的德語中學——正是你今日在舊城廣場上看到的那棟精緻的粉紅色洛可可建築</li>
+<li><strong>寫作小屋</strong>：黃金巷 22 號（Zlatá ulička）——不到 10 平方公尺，卡夫卡 1916–1917 年間在此寫作《城堡》</li>
+</ul>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>站在舊城廣場上，朝金斯基宮（粉紅色那棟）看去——卡夫卡每天就是穿過這個廣場去上學。而他的父親 Hermann 最早開的商店就在廣場北側，即現在的金榔頭飯店（Hotel Goldhammer）。</p>
+</div>
+</div>
+<hr>
+<h2 id="三猶太區josefov為什麼二戰後還在">三、猶太區（Josefov）：為什麼二戰後還在？</h2>
+<h3 id="一個悖論納粹保存了猶太區">一個悖論：納粹保存了猶太區</h3>
+<p>歐洲各地的猶太區多在二戰中被摧毀殆盡，但布拉格的猶太區得以保存——原因極其諷刺：<strong>希特勒計劃把它變成「滅絕民族的博物館」（Museum einer ausgestorbenen Rasse）</strong>。</p>
+<p>納粹佔領期間，他們從波希米亞和摩拉維亞 153 個被消滅的猶太社區中，搜刮了約 40,000 件猶太文物和超過 100,000 件印刷品，全部運往布拉格，存放在六座猶太會堂中。他們聘請了博物館創始人 Karel Stein 博士來整理這些藏品——而 Stein 本人和他的猶太工作人員，隨時面臨被遣送至 Terezín 集中營的威脅。</p>
+<h3 id="今日的遺產">今日的遺產</h3>
+<p>布拉格猶太博物館（Židovské muzeum v Praze）因此成為歐洲最豐富的猶太文物收藏地。其中：</p>
+<ul>
+<li><strong>平卡斯會堂（Pinkasova synagoga）</strong>：牆上手寫 77,297 名捷克和摩拉維亞猶太大屠殺受害者的姓名、出生日期和最後消失的日期</li>
+<li><strong>西班牙會堂（Španělská synagoga）</strong>：摩爾復興風格建築，內部展覽 19 世紀捷克猶太人歷史</li>
+<li><strong>老猶太公墓（Starý židovský hřbitov）</strong>：一塊僅 1 公頃的土地上，350 年間埋葬了約 10 萬人——因為不能向外擴張，只能向上堆疊，最多疊了 12 層</li>
+</ul>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>老猶太公墓的「多層疊葬」樣貌——墓碑歪斜穿插，後面擠著更多墓碑，這是空間極度限制下的物理結果。這是歐洲最古老的現存猶太墓地，沒有之一。</p>
+</div>
+</div>
+<hr>
+<h2 id="四天鵝絨革命sametov-revoluce十天改變一個國家">四、天鵝絨革命（Sametová revoluce）：十天改變一個國家</h2>
+<h3 id="倒數計時">倒數計時</h3>
+<p>1989 年 11 月 17 日，官方批准了一場紀念被納粹殺害的學生 Jan Opletal 的遊行。然而學生們沿路高喊反政府口號。傍晚七點半，隊伍行至 Národní 街時，被防暴警察包圍——然後警察開始毆打學生。</p>
+<p>這場暴力鎮壓反而成為革命的催化劑。</p>
+<ul>
+<li><strong>11/18</strong>：布拉格學生宣布罷課，劇院演員將舞台改為公開討論會——「活人圖書館」</li>
+<li><strong>11/19</strong>：哈維爾與其他 Charter 77 成員在魔幻劇場（Laterna Magika）創立公民論壇（Občanské fórum）</li>
+<li><strong>11/20</strong>：溫塞斯拉斯廣場聚集 50 萬人</li>
+<li><strong>11/24</strong>：哈維爾在 Melantrich 大樓陽台上對 30 萬人發表演說</li>
+<li><strong>11/26</strong>：Letná 平原聚集 80 萬人——昔日共產黨五一遊行的地方，如今站滿反共群眾</li>
+<li><strong>11/27</strong>：全國兩小時大罷工——超過 50% 的人口停止工作</li>
+<li><strong>11/28</strong>：共產黨宣布放棄「領導地位」</li>
+<li><strong>12/29</strong>：哈維爾當選總統</li>
+</ul>
+<p>整個過程從第一聲警棍落下到共產黨投降，<strong>只用了十天</strong>。零死亡。（關於是否有人死於 11/17 夜間的爭論持續多年，但官方調查結論為：當晚的秘密警察僱員 Martin Šmíd 扮演的「死亡學生」是一場造假。）</p>
+<h3 id="哈維爾與反政治的政治">哈維爾與「反政治的政治」</h3>
+<p>哈維爾的哲學基礎來自 1978 年的名篇《無權者的力量》。核心論證：</p>
+<blockquote>
+<p>極權體制的穩定依賴於每一個人的「日常表演性服從」——例如雜貨店老闆在櫥窗貼上「全世界無產者聯合起來」的標語，不是因為他相信，而是因為不貼會有麻煩。</p>
+</blockquote>
+<p>這種表面服從構成了體制的「謊言循環」。但哈維爾主張：<strong>每一個人都有能力打破這個循環</strong>——只要選擇「活在真實中」（žít v pravdě），拒絕參與謊言表演，就能在體制內部創造出無法被控制的自由空間。</p>
+<p>這就是「反政治的政治」（anti-politická politika）：不是透過奪取政權來改變體制，而是透過個體的真實生活來<strong>使體制失去表演者</strong>——當所有人都停止表演獨裁，獨裁就無法運作。</p>
+<blockquote>
+<p>天鵝絨革命的象徵之一——群眾集體搖晃鑰匙串——正是這個哲學的街頭版本：鑰匙象徵「打開大門」，搖鑰匙的聲音象徵「我們來了，獨裁該走了」。和平、有節奏、充滿創意。</p>
+</blockquote>
+<hr>
+<h2 id="五天鵝絨離婚兩個總理的決定兩個國家的人民接受">五、天鵝絨離婚：兩個總理的決定，兩個國家的人民接受</h2>
+<p>1993 年 1 月 1 日，捷克斯洛伐克在沒有戰爭、沒有公投的情況下，一分為二。</p>
+<h3 id="為什麼會分">為什麼會分？</h3>
+<p>1989 年後，斯洛伐克的自治訴求升高。1992 年 6 月大選後，捷克總理 Václav Klaus 與斯洛伐克總理 Vladimír Mečiar 在布爾諾的 Tugendhat 別墅（世界遺產建築）會談——結果是雙方同意分手。</p>
+<p>關鍵是：<strong>民意調查顯示，絕大多數人不想分</strong>。1992 年 9 月的民調顯示，只有 36% 的捷克人和 37% 的斯洛伐克人支持分裂。但兩位總理拒絕舉行公投（聯邦憲法規定國家分裂需要公投——他們以立法手段繞過了這一條款）。</p>
+<p>哈維爾強烈反對分裂，於 1992 年 7 月辭去總統職務。</p>
+<h3 id="和平的奇蹟">和平的奇蹟</h3>
+<p>與同時期南斯拉夫的血腥解體（波斯尼亞戰爭、塞爾維亞與克羅埃西亞的衝突）形成強烈對比——捷克與斯洛伐克的分離沒有動用一兵一卒。財產分配以 2:1 比例進行（捷克人口約為斯洛伐克的兩倍），邊界沿用既有聯邦內部界線。</p>
+<p>分手後，捷克人與斯洛伐克人至今仍能流暢理解對方的語言，兩國媒體市場互通，官方關係友好。捷克斯洛伐克是唯一一個以完全和平方式解體的後共產國家。</p>
+<hr>
+<h2 id="六布拉格啤酒經濟學">六、布拉格啤酒經濟學</h2>
+<h3 id="世界第一的飲酒文化">世界第一的飲酒文化</h3>
+<p>捷克連續 30+ 年蟬聯人均啤酒消費量世界第一。2021 年數據約每人每年 140 公升（約 287 品脫），2023 年略降至 128 公升，仍是全球冠軍——幾乎是第二名奧地利的兩倍。</p>
+<p>背後的原因：</p>
+<ul>
+<li><strong>便宜</strong>：一瓶 0.5L 的 Pilsner Urquell 在餐廳僅約 25–35 克朗（約 1–1.5 美元），有時比瓶裝礦泉水還便宜——政府後來甚至立法要求菜單上「至少有一種非酒精飲料必須比啤酒便宜」</li>
+<li><strong>在地消費</strong>：只有 1% 的啤酒是進口的，幾乎全數是本地釀造</li>
+<li><strong>歷史底蘊</strong>：捷克釀酒歷史可追溯至 993 年 Břevnov 修道院</li>
+</ul>
+<h3 id="pilsner-urquell-的誕生">Pilsner Urquell 的誕生</h3>
+<p>1842 年 10 月 5 日，巴伐利亞釀酒師 Josef Groll 在皮爾森（Plzeň）的市民啤酒廠（Měšťanský pivovar）釀造了世界上第一杯金色拉格（pale lager）。這在當時是革命性的——因為所有歐洲啤酒都是深色且頂層發酵（top-fermented）。</p>
+<p>故事的起點更具戲劇性：1838 年皮爾森市民將 36 桶變酸的劣質啤酒全部倒在市政廳前廣場上洩憤，隨後集資興建新酒廠。他們送建築師 Martin Stelzer 去慕尼黑學習最新釀造技術，聘請巴伐利亞人 Groll——此人被其父親稱為「巴伐利亞最粗魯的人」——但正是這個粗魯的德國人改變了世界啤酒史。</p>
+<p>如今，全球超過三分之二的啤酒是 pale lager——全都是 Pilsner Urquell 的後代。</p>
+<div class="callout callout-tip">
+<div class="callout-title">你今天會看到</div>
+<div class="callout-content"><p>布拉格老城區幾乎每家餐廳門口都掛著 Pilsner Urquell 的綠色招牌。走進去，點一杯「pivo」（啤酒）——你喝的正是世界啤酒史的源頭。</p>
+</div>
+</div>
+<hr>
+<h2 id="七後共產城市轉型與過度觀光的反噬">七、後共產城市轉型與過度觀光的反噬</h2>
+<h3 id="從灰色到金色">從灰色到金色</h3>
+<p>1990 年代，外資大量湧入布拉格。歷史核心——過去四十年因為共產統治而長期被忽視——突然成為國際房地產的熱點。金融機構、精品店、國際連鎖酒店取代了國營商店和空置建築。</p>
+<p>2000 年布拉格獲選為歐洲文化之都（European Capital of Culture），以「城市的故事」（The Story of the City）、「開放之門的城市」（City of Open Gates）、「可居住的城市」（City to Live In）三大主題重新定位自己。結果是驚人的成功：布拉格成為全球最受歡迎的觀光目的地之一。</p>
+<h3 id="airbnb-與城市空心化">Airbnb 與城市空心化</h3>
+<p>但成功有其代價。2019 年布拉格接待了超過 800 萬觀光客，絕大多數集中在皇家之路（Královská cesta）——從舊城廣場經查理大橋到布拉格城堡的一條窄線。同年 Airbnb 在布拉格約有 13,000–14,000 個房源，其中約 15% 的舊城區公寓被用作短租——在部分街區，Airbnb 密度超過當地居民人數。</p>
+<p>結果：</p>
+<ul>
+<li>長期居民因租金飆漲被迫搬離市中心</li>
+<li>老城區晚上變成觀光「空殻」——白天人潮洶湧，夜間安靜如死城</li>
+<li>噪音、垃圾、過度擁擠引發居民抗議</li>
+</ul>
+<p>對此布拉格市政府採取了一系列措施：2019 年任命「夜間市長」（noční starosta / night mayor）來處理夜生活問題、提交法案要求短租平台強制註冊、禁止出租整戶公寓作短租（若房東不在場）。</p>
+<hr>
+<h2 id="八對比為何捷克可以不流血羅馬尼亞卻血流成河">八、對比：為何捷克可以不流血，羅馬尼亞卻血流成河？</h2>
+<p>1989 年東歐劇變中，羅馬尼亞是唯一一個發生流血革命的國家——超過 1,100 人死亡、3,350 人受傷。</p>
+<p>為什麼同樣是共產政權垮台，捷克的革命是「天鵝絨」而羅馬尼亞的卻是「血腥」？</p>
+<h3 id="原因一統治體制的硬度不同極權-vs-後極權">原因一：統治體制的「硬度」不同——極權 vs 後極權</h3>
+<p>哈維爾在《無權者的力量》中區分了「經典極權」（classical totalitarianism）與「後極權」（post-totalitarianism）。</p>
+<p>捷克斯洛伐克在 1968 年布拉格之春被蘇聯鎮壓後，進入所謂的「正常化」（normalizace）時期——體制雖然壓迫，但人民獲得了一定程度的「消極自由」：只要能維持表面的政治服從，日常生活（工作、休閒、看電視）不會被過度干預。這就是哈維爾所說的「活在謊言中」的空間——正因為這個空間存在，異議運動（Charter 77）才能在體制夾縫中長期存在，並孕育出像哈維爾這樣有組織能力、有戰略視野的領袖群。</p>
+<p>反觀羅馬尼亞的 Ceaușescu 政權是真正的極權——秘密警察 Securitate 滲透到社會每個角落，大規模的 Informer 網絡使任何形式的民間組織都不可能形成。「1980 年代羅馬尼亞糧食短缺、冬天停電暖氣、民眾需排隊數小時買麵包——但完全沒有任何有效的反對派能組織和平抗爭。」當革命爆發時，它必然是爆炸性的、混亂的、暴力的——因為沒有中間組織來管理情緒、協商訴求、維護秩序。</p>
+<blockquote>
+<p>簡言之：捷克的「不夠極權」反而為和平革命創造了條件。羅馬尼亞的「太極權」使革命只能以暴力方式發生。</p>
+</blockquote>
+<h3 id="原因二知識分子的社會角色差異">原因二：知識分子的社會角色差異</h3>
+<p>捷克有一個持續數百年的知識分子參與公共事務的傳統——從 Hus 到 Comenius，從 Palacký 到 Masaryk，再到哈維爾——知識分子在社會中有發言權和道德權威。1989 年革命中，哈維爾和公民論壇能迅速組織全國性的和平抗議，並與共產黨當局談判。</p>
+<p>羅馬尼亞的知識分子則被體制系統性地隔離。Ceaușescu 刻意打壓知識分子的社會聲望，使其無法與普羅大眾建立信任關係——因此當革命發生時，主導權落入 Ceaușescu 的黨內反對派手中，而非公民社會領袖。這場革命是「從上層發動的政變結合街頭動亂」，而非公民社會的和平起義。</p>
+<hr>
+<h2 id="九延伸閱讀">九、延伸閱讀</h2>
+<ul>
+<li>Czech National Revival — Wikipedia：<a href="https://en.wikipedia.org/wiki/Czech_National_Revival">https://en.wikipedia.org/wiki/Czech_National_Revival</a></li>
+<li>Franz Kafka and his Prague Contexts — <a href="pdf.html">PDF</a>(https://obalky.kosmas.cz/ArticleFiles/215622/auto_preview.pdf/FILE/franz-kafka-and-his-prague-contexts-auto_preview.pdf)</li>
+<li>Velvet Revolution — Wikipedia：<a href="https://en.wikipedia.org/wiki/Velvet_Revolution">https://en.wikipedia.org/wiki/Velvet_Revolution</a></li>
+<li>The Power of the Powerless — Václav Havel（全文 PDF）：<a href="https://www.nonviolent-conflict.org/wp-content/uploads/1979/01/the-power-of-the-powerless.pdf">https://www.nonviolent-conflict.org/wp-content/uploads/1979/01/the-power-of-the-powerless.pdf</a></li>
+<li>Dissolution of Czechoslovakia — Wikipedia：<a href="https://en.wikipedia.org/wiki/Dissolution_of_Czechoslovakia">https://en.wikipedia.org/wiki/Dissolution_of_Czechoslovakia</a></li>
+<li>Beer in the Czech Republic — Wikipedia：<a href="https://en.wikipedia.org/wiki/Beer_in_the_Czech_Republic">https://en.wikipedia.org/wiki/Beer_in_the_Czech_Republic</a></li>
+<li>Overtourism in Prague (DW, 2020) — <a href="https://www.dw.com/en/overtourism-in-prague-ideas-for-post-coronavirus-times/a-54937352">https://www.dw.com/en/overtourism-in-prague-ideas-for-post-coronavirus-times/a-54937352</a></li>
+</ul>
+<hr>
+<h2 id="相關筆記">相關筆記</h2>
+<ul>
+<li><a href="#" onclick="showDay(0);return false">Day0-中歐史地總論</a></li>
+<li><a href="#" onclick="showDay(7);return false">Day7-哈布斯堡帝國-從神聖羅馬帝國到奧匈帝國</a></li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(7);return false">← Day7</a>
+      <a href="#" class="pagination-link" onclick="showDay(9);return false">Day9 →</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+<div id="day9-view" class="article-view">
+  <nav class="site-nav">
+    <a href="#" class="back-home" onclick="showHome();return false">← 奧捷10日深度筆記</a>
+    <div class="day-nav">
+      <a href="#" class="prev-link" onclick="showDay(8);return false">← Day8</a>
+      <a href="#" class="next-link" onclick="showHome();return false">回首頁</a>
+    </div>
+  </nav>
+  <main class="article-content">
+    <header class="article-header">
+    <div class="day-badge">Day 9</div>
+    <h1>Day9 — 歸程：穿越歷史的飛行</h1>
+    <div class="tag-list"><span class="tag">歸程</span><span class="tag">總結</span><span class="tag">歐洲歷史</span><span class="tag">捷克/歐元</span><span class="tag">奧地利/羅馬</span></div>
+  </header>
+  <blockquote>
+<p>十二小時的飛行不是離開，是倒帶——當飛機朝陽飛去，你才發現十天穿越的不只是地理，而是兩千年。</p>
+</blockquote>
+<h2 id="回程飛行從空中讀一遍中歐">回程飛行：從空中讀一遍中歐</h2>
+<p>從布拉格（Václav Havel Airport Prague, PRG）直飛台北（Taoyuan International Airport, TPE）的 China Airlines CI68 航班，A350-900 執行，飛行距離約 <strong>9,060 公里</strong>，耗時約 <strong>12 小時 25 分鐘</strong>。典型的飛行路線（flightpaths.com 記錄）為：</p>
+<p><strong>起飛 → 捷克（23 min）→ 斯洛伐克 → 匈牙利 → 羅馬尼亞 → 烏克蘭/黑海 → 喬治亞 → 亞塞拜然 → 裏海上空 → 哈薩克 → 中國 → 台灣（1 min）</strong></p>
+<p>其中超過 <strong>200 分鐘飛越水面</strong>（黑海、裏海、中亞荒漠上空）。去程的你對下面的大地一無所知；回程的你已經走過其中好幾個地方——維也納的羅馬遺址、布拉格的城堡區、Cesky Krumlov 的中世紀巷弄——大地從地圖上的色塊變成了有氣味、有溫度、有故事的所在。</p>
+<div class="callout callout-quote">
+<div class="callout-title">飛行視角</div>
+<div class="callout-content"><p>從三萬英尺往下看，多瑙河只是一條彎曲的銀線，但現在你知道，那條線曾是羅馬帝國的邊界（<a href="day9.html#羅馬邊境多瑙河-limes">Day9-歸程-穿越歷史的飛行 &gt; 羅馬邊境多瑙河 Limes</a>），是中世紀王國的動脈，是哈布斯堡帝國的大動脈，是鐵幕最前線，是歐盟的內河。同一條河，四種命運。</p>
+</div>
+</div>
+<h2 id="時間線十天穿越的千年">時間線：十天穿越的千年</h2>
+<table>
+<thead>
+<tr>
+<th>時代</th>
+<th>跨度</th>
+<th>你今天看到的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>羅馬邊境（Limes Danubius）</td>
+<td>1st–5th c. AD</td>
+<td>維也納 Roman ruins, Carnuntum</td>
+</tr>
+<tr>
+<td>中世紀王國</td>
+<td>10th–15th c.</td>
+<td>布拉格城堡、Karlštejn、CK 小鎮</td>
+</tr>
+<tr>
+<td>哈布斯堡帝國</td>
+<td>1526–1918</td>
+<td>熊布朗宮、霍夫堡、Belvedere</td>
+</tr>
+<tr>
+<td>鐵幕（1948–1989）</td>
+<td>40 年</td>
+<td>共產黨博物館、KGB 餐館、共產住宅區</td>
+</tr>
+<tr>
+<td>歐盟時代</td>
+<td>2004–至今</td>
+<td>歐元 vs 克朗的辯論</td>
+</tr>
+</tbody>
+</table>
+<p>羅馬人在多瑙河沿岸建立的 <strong>Danube Limes</strong>，從巴伐利亞一路延伸到黑海，全長約 <strong>600 公里</strong>，2021 年以西段名義列入 UNESCO 世界遺產「羅馬帝國邊界」（Frontiers of the Roman Empire）。在奧地利境內擁有 <strong>4 座軍團營地、14 座輔助軍營、至少 20 座已知瞭望塔</strong>（實際數字可能遠高於此）。Carnuntum 是這條防線上的關鍵城市，6 AD 由提比略建立為冬營，後來發展成 Pannonia Superior 省的首府，人口約 <strong>50,000</strong>，佔地 <strong>10 平方公里</strong>。</p>
+<h2 id="羅馬邊境多瑙河-limes">羅馬邊境：多瑙河 Limes</h2>
+<div class="callout callout-note">
+<div class="callout-title">空間 X 城市規劃</div>
+<div class="callout-content"><p>與英國哈德良長城（Hadrian’s Wall）或德國上日耳曼-瑞提安 Limes 不同，多瑙河 Limes 是「濕 Limes」——自然河流作為邊界，不需要人工城牆。岸上每間隔精確計算的距離設一座瞭望塔，羅馬多瑙河艦隊（Classis Pannonica）確保每日至少有一艘巡邏船經過每一英里河段。邊境道路 Via Istrum 沿河鋪設，連結所有營地與哨站。</p>
+</div>
+</div>
+<h3 id="人-x-權力">人 x 權力</h3>
+<p>Carnuntum 不僅是軍事據點，也是帝國政治的中心：</p>
+<ul>
+<li><strong>馬可奧理略（Marcus Aurelius）</strong> 於 171–173 AD 駐紮於此，對抗馬克曼尼人，並在此完成《沉思錄》（Meditations）第二卷</li>
+<li><strong>塞普提米烏斯塞維魯（Septimius Severus）</strong> 於 193 年在此被軍隊擁立為皇帝</li>
+<li><strong>308 年 Carnuntum 會議</strong>：退休皇帝戴克里先在此召集共治皇帝召開會議，試圖解決四帝共治的危機</li>
+</ul>
+<div class="callout callout-quote">
+<div class="callout-title">哇細節</div>
+<div class="callout-content"><p>你知道 Carnuntum 的民用圓形競技場可容納約 <strong>15,000 人</strong>，是羅馬帝國第四大的競技場？這比今天許多台灣職棒場地的容量還大，而在 2 世紀的多瑙河邊境。</p>
+</div>
+</div>
+<h3 id="錢-x-經濟">錢 x 經濟</h3>
+<p>Carnuntum 的經濟仰賴兩大命脈：<strong>琥珀之路（Amber Road）</strong> 和 <strong>Limes 駐軍</strong>。琥珀從波羅的海經由 Carnuntum 渡過多瑙河，運往義大利製成奢侈品。駐軍本身是最大的消費者——需要糧食、武器、建材、娛樂，而滿足這需求的 civilian canabae（隨軍市鎮）迅速繁榮。多瑙河的漁業也相當重要。</p>
+<h3 id="文化">文化</h3>
+<p>Carnuntum 出土了大量文物——從奢華的 villa 壁畫、精密的地熱系統，到 Mithraeum（密特拉神廟）——見證了邊境城市的文化混雜性：羅馬正統、東方密教、日耳曼傳統在此交匯。</p>
+<h2 id="捷克為什麼不用歐元">捷克為什麼不用歐元？</h2>
+<p>這是整趟旅程中最常被問的問題之一，值得深入理解。</p>
+<h3 id="事實">事實</h3>
+<ul>
+<li>捷克 <strong>2004 年加入歐盟</strong>，入盟條約承諾未來採用歐元，但未設期限</li>
+<li>捷克享有 <strong>derogation（過渡豁免）</strong> 地位，尚未加入 ERM II（歐洲匯率機制）</li>
+<li>技術上：2024 年捷克符合利率與財政赤字兩項馬斯垂克標準，但不符合 <strong>物價穩定</strong>（通膨率超標）與 <strong>匯率穩定</strong>（未加入 ERM II）兩項</li>
+</ul>
+<h3 id="民意穩定反對">民意：穩定反對</h3>
+<p>各項民調趨近一致：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>反對</th>
+<th>贊成</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>73%</td>
+<td>~20%</td>
+<td>CVVM</td>
+</tr>
+<tr>
+<td>2025.02</td>
+<td><strong>72%</strong></td>
+<td>23%</td>
+<td>NMS / Czech Radio</td>
+</tr>
+<tr>
+<td>2025.10</td>
+<td><strong>66%</strong></td>
+<td>30%</td>
+<td>CVVM</td>
+</tr>
+</tbody>
+</table>
+<p>反對率二十年來穩定維持在 <strong>66–77%</strong> 之間，是歐盟新成員國中對歐元最抗拒的國家。相比之下，同期的波蘭反對率約 50%，匈牙利支持率高達 75%。</p>
+<h3 id="為什麼">為什麼？</h3>
+<ol>
+<li><strong>主權與貨幣政策自主</strong>：捷克央行（CNB）行長 Aleš Michl 明確主張「獨立的貨幣政策讓我們能夠長期維持低通膨。克朗升值時進口品變便宜——這是內建的調節機制。」目前捷克基準利率 <strong>3.5%</strong>，而歐元區為 <strong>2%</strong>，差異說明了兩國經濟週期不同步</li>
+<li><strong>歐元區債務危機記憶</strong>（2009–2015）：希臘、西班牙等國的財政危機讓捷克人對失去貨幣主權充滿疑慮</li>
+<li><strong>價格恐懼</strong>：民調顯示民眾普遍相信改用歐元會導致物價上漲（儘管學術證據不支援這種恐懼）</li>
+<li><strong>地緣政治座標</strong>：2026 年 1 月上台的 Babiš 政府更將「克朗入憲」寫入政策綱領，試圖以憲法層級保障克朗作為法定貨幣，並保障現金支付權——這既是經濟立場，也是象徵性的「抗拒布魯塞爾」政治姿態。不過修改憲法需要 3/5 國會多數（120/200 席），Babiš 聯盟僅有 108 席，實際難以達成</li>
+</ol>
+<div class="callout callout-info">
+<div class="callout-title">今日看點對照</div>
+<div class="callout-content"><p>在布拉格街頭，你會看到價格標籤同時標示克朗（Kč）和歐元（€），但結帳時只能用克朗。部分大型連鎖店（如 Tesco、IKEA）接受歐元鈔票並找克朗。如果你的信用卡是歐元帳戶，匯兌損失約 1–2%——這正是捷克企業抱怨的成本。</p>
+</div>
+</div>
+<h2 id="旅行與記憶中歐剩下什麼">旅行與記憶：中歐剩下什麼？</h2>
+<blockquote>
+<p>明早在台北醒來，布拉格剩下的不是照片，而是你開始注意到的那些細節：為什麼維也納的建築這麼對稱？（答案是羅馬軍營的 grid 規劃）為什麼捷克人對德國人有一種微妙的距離感？（二十世紀的複雜關係）為什麼古城廣場的時鐘上有骷髏拉繩子？（中世紀對死亡的文化態度）</p>
+</blockquote>
+<h2 id="旅程知識地圖">旅程知識地圖</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>地點</th>
+<th>核心主題</th>
+<th>一句話記住</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day0</td>
+<td>台北 → 維也納</td>
+<td>穿越：地理 × 時間</td>
+<td>12 小時飛行 = 7 小時時差 + 2,000 年歷史差</td>
+</tr>
+<tr>
+<td>Day1</td>
+<td>維也納</td>
+<td>哈布斯堡帝國的心臟</td>
+<td>熊布朗宮的對稱告訴你：這裡曾是世界的中心</td>
+</tr>
+<tr>
+<td>Day2</td>
+<td>維也納</td>
+<td>音樂之都與分離派</td>
+<td>Mozart 在這裡活過，Klimt 在這裡叛逆過</td>
+</tr>
+<tr>
+<td>Day3</td>
+<td>庫倫洛夫（Český Krumlov）</td>
+<td>中世紀小鎮範本</td>
+<td>河灣裡的城堡，五百年前就長這樣</td>
+</tr>
+<tr>
+<td>Day4</td>
+<td>卡羅維瓦利（Karlovy Vary）</td>
+<td>溫泉療養的黃金時代</td>
+<td>歐洲貴族來「喝泉水」的社交場，比你想像的奢華</td>
+</tr>
+<tr>
+<td>Day5</td>
+<td>布拉格城堡區</td>
+<td>神聖羅馬帝國的權力中心</td>
+<td>全世界最大的古城堡群，裡面藏著捷克的心跳</td>
+</tr>
+<tr>
+<td>Day6</td>
+<td>布拉格老城</td>
+<td>哥德 × 巴洛克 × 猶太區</td>
+<td>每個轉角都是建築史教科書</td>
+</tr>
+<tr>
+<td>Day7</td>
+<td>卡爾斯坦因（Karlštejn）</td>
+<td>查理四世的寶物庫</td>
+<td>這座城堡是為了藏寶而建，不是為了打仗</td>
+</tr>
+<tr>
+<td>Day8</td>
+<td>特雷辛（Terezín）</td>
+<td>大屠殺記憶 × 猶太遺產</td>
+<td>最美麗的小鎮，最黑暗的歷史——在同一面牆上</td>
+</tr>
+<tr>
+<td><strong>Day9</strong></td>
+<td><strong>回程</strong></td>
+<td><strong>穿越的迴圈</strong></td>
+<td><strong>羅馬→中世紀→帝國→鐵幕→歐盟→回家</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="結語一趟旅行能改變什麼">結語：一趟旅行能改變什麼？</h2>
+<p>十天的旅程，你從一個 <strong>消費者</strong>（拍照、打卡、消費風景）變成了一個 <strong>旅行者</strong>（試著理解腳下的每一層過去）。中歐教會你的不是歷史年表，而是一種觀看時間的方式：羅馬人的石頭被中世紀人拿去蓋城堡，城堡被哈布斯堡改成宮殿，宮殿被共產黨徵用為辦公室，辦公樓如今是 Airbnb。——這就是中歐。不是歷史課本，是活著的堆疊。</p>
+<p>所以你帶著什麼回去？不是紀念品，而是一個新習慣：看見一座建築，你開始問：「這是誰蓋的？為了什麼？之前這裡有什麼？」</p>
+<div class="callout callout-quote">
+<div class="callout-title">最後一句話</div>
+<div class="callout-content"><p>旅行沒有終點，只有下一次出發的起點。</p>
+</div>
+</div>
+<h3 id="來源">來源</h3>
+<ul>
+<li>Czech Republic and the euro, Wikipedia. https://en.wikipedia.org/wiki/Czech_Republic_and_the_euro</li>
+<li>Danubian Limes, Wikipedia. https://en.wikipedia.org/wiki/Danubian_Limes</li>
+<li>Carnuntum, Wikipedia. https://en.wikipedia.org/wiki/Carnuntum</li>
+<li>Majority of Czechs oppose Euro adoption, survey for Czech Radio shows (2025). https://english.radio.cz/majority-czechs-oppose-euro-adoption-survey-czech-radio-shows-8843999</li>
+<li>Unpacking Czechia’s devotion to cash and its currency, DW (2026-01-06). https://www.dw.com/en/czechia-government-andrej-babis-czech-crown-cash-bank-notes-currency-euro/a-75403939</li>
+<li>Flight paths PRG to TPE, flightpaths.com. https://www.flightpaths.com/PRG-TPE</li>
+</ul>
+  </main>
+  <footer class="article-footer">
+    <div class="day-pagination">
+      <a href="#" class="pagination-link" onclick="showDay(8);return false">← Day8</a>
+      <a href="#" class="pagination-link" onclick="showHome();return false">回首頁</a>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="#" onclick="showHome();return false" style="color:#4285f4;">← 回目錄</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+function showDay(n) {
+  document.getElementById('home-view').classList.add('hidden');
+  document.querySelectorAll('.article-view').forEach(function(el) { el.classList.remove('active'); });
+  document.getElementById('day' + n + '-view').classList.add('active');
+  window.location.hash = 'day' + n;
+  window.scrollTo(0, 0);
+}
+function showHome() {
+  document.querySelectorAll('.article-view').forEach(function(el) { el.classList.remove('active'); });
+  document.getElementById('home-view').classList.remove('hidden');
+  window.location.hash = '';
+  window.scrollTo(0, 0);
+}
+(function() {
+  var hash = window.location.hash;
+  if (hash) { var m = hash.match(/day(\d+)/); if (m) { showDay(parseInt(m[1])); } }
+})();
+</script>
+
+</body>
+</html>
